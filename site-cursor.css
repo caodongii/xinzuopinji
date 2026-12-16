@@ -1,0 +1,11 @@
+@media (hover:hover) and (pointer:fine) {
+  html, body, body * { cursor: url('assets/cursor.svg') 9 9, auto !important; }
+  input, textarea, [contenteditable='true'] { cursor: text !important; }
+}
+
+@media (hover:hover) and (pointer:fine) {
+  :is(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, [data-zoom], figure.has-zoom),
+  :is(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, [data-zoom], figure.has-zoom) * {
+    cursor: pointer !important;
+  }
+}

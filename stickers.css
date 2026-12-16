@@ -1,0 +1,27 @@
+.cat-sticker-dialog{width:min(660px,calc(100vw - 32px));max-width:none;max-height:min(840px,88svh);margin:auto;padding:28px;border:1px solid #ffffffb3;border-radius:32px;color:#232625;background:linear-gradient(135deg,#ffffffb0,#ffffff38 50%,#e7ecf17d);backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%);box-shadow:inset 0 2px 1px #fff,inset 0 -1px 2px #ffffff80,0 28px 100px #23314242,0 4px 16px #23314214;overflow:auto;overscroll-behavior:contain;font-family:inherit}
+.cat-sticker-dialog::backdrop{background:#30383e26;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.cat-sticker-dialog::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 1px 0 #fff9,inset -1px 0 #fff5;background:radial-gradient(ellipse at 10% 0,#fff8,transparent 55%)}
+.cat-sticker-dialog>*{position:relative}
+.sticker-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.sticker-header h2{font-size:26px;letter-spacing:-.04em;line-height:1.2;margin:0;color:#242625}
+.sticker-header p{margin:7px 0 0;color:#5e666a;font-size:13px;line-height:1.5}
+.sticker-close{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid #ffffff9c;border-radius:50%;background:#ffffff80;box-shadow:inset 0 1px #fff,0 2px 6px #18242a0c;cursor:pointer;color:#515a60;font-size:24px;line-height:1;transition:background .15s ease,transform .15s ease}
+.sticker-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sticker-choice{position:relative;display:grid;place-items:center;aspect-ratio:1;padding:5px;border:1px solid #ffffff8c;border-radius:24px;background:linear-gradient(145deg,#ffffff6b,#ffffff24);box-shadow:inset 0 1px #fff9,0 2px 8px #1e2d3e06;cursor:pointer;touch-action:manipulation;transition:background .18s ease,transform .18s cubic-bezier(.23,1,.32,1),box-shadow .18s ease}
+.sticker-sprite{display:block;width:100%;height:100%;overflow:hidden;pointer-events:none;filter:drop-shadow(0 3px 2px #3f2c1822)}
+.sticker-choice:active{transform:scale(.95)}
+.sticker-choice.is-added::after{content:"✓";position:absolute;right:7px;top:5px;font-size:14px;color:#317d63}
+.sticker-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;font-size:12px;color:#5e666a;min-height:28px}
+.sticker-clear{border:0;background:transparent;color:#44555b;font:inherit;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sticker-clear:disabled{opacity:.35;cursor:default}
+.desktop-stickers{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+.desktop-cat-sticker{position:absolute;left:0;top:0;width:132px;height:132px;padding:0;border:0;background:transparent;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.desktop-cat-sticker:active{cursor:grabbing}
+.desktop-cat-sticker:focus-visible,.sticker-choice:focus-visible,.sticker-close:focus-visible,.sticker-clear:focus-visible{outline:2px solid #517b8c;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.sticker-choice:hover{transform:translateY(-3px);background:#fff9;box-shadow:inset 0 1px #fff,0 7px 16px #23314212}.sticker-close:hover{background:#ffff;transform:rotate(4deg)}}
+@media(max-width:540px){.cat-sticker-dialog{padding:22px 16px;border-radius:28px}.sticker-header h2{font-size:23px}.sticker-grid{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.sticker-choice{border-radius:20px}.sticker-header p{font-size:12px}.sticker-footer{font-size:11px}.desktop-cat-sticker{width:108px;height:108px}}
+@media(prefers-reduced-motion:reduce){.sticker-choice,.sticker-close{transition:none}.sticker-choice:hover{transform:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cat-sticker-dialog{background:#f1f3f4}.sticker-choice{background:#fff}}
+.cat-sticker-dialog[open]{display:flex;flex-direction:column}
+.sticker-header,.sticker-footer{flex-shrink:0}
+.sticker-grid{min-height:0;overflow-y:auto;padding:4px;scrollbar-width:thin;scrollbar-color:#82919855 transparent}

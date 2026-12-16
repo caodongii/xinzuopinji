@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数字资源长廊 · 舟游记 — 丁佳伟</title>
+<link rel="icon" type="image/png" href="assets/jw-favicon-20261027.png">
+<meta name="description" content="首图舟游记数字资源长廊：以阅读和成长串联唱片、画作、古籍与 AI 互动体验。">
+
+<script defer src="case-nav.js?v=20261103-review"></script>
+
+
+
+<style>@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-2.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-3.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-4.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-5.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Mynerve';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-6.ttf) format('truetype');
+}
+
+/* ══════════════════════════════════════════════════════════
+   case-base.css — shared chrome for case-study subpages.
+   Pairs with dakar.css (content column, figures, grids, lightbox)
+   and case-nav.js?v=20261029-perf (injects site nav + footer). Keeps the same
+   visual language as case-dakar.html: Manrope, ink #1a1a1a,
+   rule #ececec, frame-bg #f6f5f3, centred reading column.
+   ══════════════════════════════════════════════════════════ */
+:root {
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-faint: #888;
+  --accent: #1a1a1a;
+  --rule: #ececec;
+  --frame-bg: #f6f5f3;
+  --max: 720px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: #fbfbfa;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+/* .wrap: the shared nav makes <body> a flex column; a definite width +
+   min-width:0 keep the centred reading column pinned to --max. */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; width: 100%; min-width: 0; }
+
+/* ── Side table of contents — pinned toward the window's LEFT edge. ── */
+.toc {
+  display: none;
+  position: fixed;
+  top: 140px;
+  left: clamp(24px, 4vw, 72px);
+  width: 150px;
+  z-index: 20;
+}
+.toc-label {
+  font-size: 11px; font-weight: 400; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px;
+}
+.toc a {
+  display: block;
+  font-size: 13px; color: var(--ink-faint); text-decoration: none;
+  padding: 5px 0 5px 14px;
+  border-left: 2px solid var(--rule);
+  transition: color 0.15s, border-color 0.15s;
+}
+.toc a:hover { color: var(--ink); border-left-color: var(--ink); }
+.toc a.active { color: var(--ink); border-left-color: var(--ink); font-weight: 600; }
+.toc { opacity: 0; transform: translateX(-8px); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+.toc.revealed { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ── Header block ── */
+.eyebrow {
+  font-size: 12px; font-weight: 400; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 20px;
+}
+h1 {
+  font-size: 40px; line-height: 1.25; font-weight: 600;
+  letter-spacing: -0.01em; margin-bottom: 36px;
+}
+.meta {
+  display: flex; flex-wrap: wrap; gap: 8px 48px;
+  padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin-bottom: 28px;
+}
+.meta div { font-size: 15px; }
+.meta dt { color: var(--ink-faint); font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
+.meta dd { color: var(--ink); font-weight: 400; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 56px; }
+.jump a { font-size: 13px; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; }
+.jump a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Hero image (full-bleed within column) ── */
+.hero { width: 100%; border-radius: 12px; display: block; margin-bottom: 72px; }
+
+/* ── Sections ── */
+section { margin-bottom: 96px; }
+.lead { font-size: 18px; font-weight: 500; color: var(--ink); line-height: 1.65; margin-bottom: 14px; }
+
+/* ── Closing two-col box ── */
+.closing-box {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  background: var(--frame-bg); border-radius: 16px; padding: 36px;
+}
+.closing-box h3 { margin-top: 0; }
+@media (max-width: 640px) { .closing-box { grid-template-columns: 1fr; } }
+
+/* ── Scroll-triggered reveal (same logic as index.html / case-dakar) ── */
+[data-reveal] { opacity: 1; transform: none; }
+[data-reveal].await-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].await-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media (min-width: 1100px) {
+  .toc { display: block; }
+  .jump { display: none; }
+}
+@media (max-width: 768px) {
+  h1 { font-size: 30px; }
+  .lead { font-size: 16px; }
+  section { margin-bottom: 64px; }
+}
+
+.dakar-content{--max:800px}.dakar-content header{padding-top:56px}.dakar-content h1{font-size:clamp(30px,4vw,40px)}.dakar-content .chapter{margin:100px 0 36px;font-size:30px;scroll-margin-top:100px}.dakar-content h3{font-size:19px;line-height:1.6;margin:42px 0 20px;font-weight:600;overflow-wrap:anywhere}.dakar-content .body-copy{font-size:16px;line-height:1.95;margin:24px 0;color:#555}.doc-figure{margin:24px 0 36px}.doc-figure a{display:block}.doc-figure img{display:block;width:100%;height:auto;border-radius:12px}.doc-figure.portrait{max-width:420px;margin-inline:auto}.doc-figure a:focus-visible{outline:2px solid #222;outline-offset:5px;border-radius:12px}.missing-media{padding:14px 16px;background:#f0efeb;border-radius:10px;color:#777;font-size:12px;overflow-wrap:anywhere;margin:12px 0}.missing-media span{display:block;font-size:13px;color:#555;margin-bottom:4px}.dakar-footer{display:flex;justify-content:space-between;gap:20px;padding:64px 0;font-size:13px;color:#888}.dakar-footer a{color:#333;text-decoration:none}.dakar-footer a:hover{color:#888}.title-block .hero-title{font-size:clamp(35px,5vw,64px)}.toc{z-index:20}.dakar-content [data-reveal]{opacity:1;transform:none}.dakar-content [data-reveal].await-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.dakar-content [data-reveal].is-visible{opacity:1;transform:none}@media(max-width:768px){.dakar-content .chapter{margin-top:64px;font-size:26px}.dakar-content .body-copy{font-size:15px}.dakar-content h3{font-size:18px}.dakar-content .doc-figure{margin-block:18px 28px}.dakar-footer{flex-direction:column}.board .photo{max-width:130px}.hero-sub{max-width:230px;margin:auto}}@media(prefers-reduced-motion:reduce){.dakar-content [data-reveal].await-reveal{opacity:1;transform:none;transition:none}}
+
+.delivery-film video{display:block;width:100%;height:auto;max-height:75svh;object-fit:contain;border-radius:12px;background:#111}.delivery-showcase figcaption{font-size:13px;line-height:1.6;color:#888;margin-top:12px;text-align:center}.delivery-report{display:inline-block;color:#333;font-size:14px;text-decoration:none;border-bottom:1px solid #bbb;padding-bottom:4px}.delivery-report:hover{color:#888}.delivery-report:focus-visible{outline:2px solid #222;outline-offset:5px}
+
+.fig-cap{font-size:13px;line-height:1.6;color:#888;margin-top:10px;text-align:center}.fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0 40px;align-items:start}.fig-grid .doc-figure{margin:0}.fig-grid.sq,.fig-grid.ph{grid-template-columns:repeat(4,1fr);gap:14px}.fig-grid.sq .fig-cap,.fig-grid.ph .fig-cap{font-size:12px;margin-top:8px}.fig-grid.flow{grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 36px}.fig-grid.flow .doc-figure img{border-radius:8px}.fig-grid.ph{gap:8px;margin:16px 0 32px}.fig-grid.ph .doc-figure img{border-radius:8px}.fig-grid.ph .fig-cap{margin-top:6px}@media(max-width:768px){.fig-grid{grid-template-columns:1fr;gap:16px;margin:20px 0 30px}.fig-grid.sq,.fig-grid.ph{grid-template-columns:repeat(2,1fr)}.fig-grid.flow{grid-template-columns:repeat(2,1fr);gap:8px}}
+.fig-grid.five{grid-template-columns:repeat(5,1fr);gap:12px;margin:24px 0 36px;align-items:start}.fig-grid.five .cell h3{margin:0 0 10px;font-size:14px;line-height:1.4;text-align:center;font-weight:600}.fig-grid.five .doc-figure{margin:0}.fig-grid.five .fig-cap{font-size:12px;margin-top:6px}@media(max-width:768px){.fig-grid.five{grid-template-columns:repeat(3,1fr);gap:10px}}figure img{cursor:zoom-in;transition:filter .2s ease}figure.has-zoom{position:relative}figure.has-zoom:hover img{filter:brightness(.95)}figure.has-zoom::after{content:"\2922";position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:8px;background:rgba(26,26,26,.6);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s ease;pointer-events:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:3}figure.has-zoom:hover::after{opacity:1}.lightbox-overlay{position:fixed;inset:0;z-index:100001;background:rgba(18,16,15,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:44px;opacity:0;pointer-events:none;transition:opacity .28s ease}.lightbox-overlay.open{opacity:1;pointer-events:auto}.lightbox-overlay img{max-width:94vw;max-height:90vh;width:auto;height:auto;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.55);transform:scale(.97);transition:transform .28s cubic-bezier(.16,1,.3,1)}.lightbox-overlay.open img{transform:scale(1)}.lightbox-close{position:fixed;top:20px;right:24px;width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .15s ease}.lightbox-close:hover{background:rgba(255,255,255,.3)}.lightbox-hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.62);font-size:12px;letter-spacing:.02em;pointer-events:none}@media(max-width:768px){figure.has-zoom::after{display:none}.lightbox-overlay{padding:16px}.lightbox-hint{display:none}}
+@media (hover:hover) and (pointer:fine) {
+  html, body, body * { cursor: url('assets/cursor.svg') 9 9, auto !important; }
+  input, textarea, [contenteditable='true'] { cursor: text !important; }
+}
+
+@media (hover:hover) and (pointer:fine) {
+  :is(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, [data-zoom], figure.has-zoom),
+  :is(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, [data-zoom], figure.has-zoom) * {
+    cursor: pointer !important;
+  }
+}
+</style>
+<style>/* ══ Pinboard intro — full-viewport board with diagonal edge polaroids that
+     scales + fades on scroll to hand off to the case study below. Grey (#6b6b6b)
+     is used ONLY on the hand-drawn sketch / underline / cue — never body text.
+     No tape. Landscape (4:3) polaroids for this dashboard project. ══ */
+  .hero-pin{position:relative;height:200vh;}
+  .hero-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .board{position:relative;width:100%;height:100svh;}
+  .top-eyebrow{position:absolute;top:70px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);z-index:5;white-space:nowrap;}
+  .piece{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));opacity:0;animation:floatin .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s);}
+  @keyframes floatin{from{opacity:0;transform:translate(-50%,calc(-50% + 24px)) rotate(var(--r,0deg)) scale(.95);}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1);}}
+  .pol{transform:translateY(-50%) rotate(var(--r,0deg));animation-name:polfloat;}
+  @keyframes polfloat{from{opacity:0;transform:translateY(calc(-50% + 22px)) rotate(var(--r,0deg));}to{opacity:1;transform:translateY(-50%) rotate(var(--r,0deg));}}
+  .polaroid{background:#fff;padding:9px 9px 6px;border-radius:2px;box-shadow:0 3px 9px rgba(0,0,0,0.08);}
+  .polaroid .cap{font-family:'Mynerve',cursive;font-size:14.5px;color:var(--ink-soft);text-align:center;margin-top:7px;line-height:1.1;}
+  .polaroid.photo{width:240px;}
+  .polaroid.photo img,.polaroid.photo video{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee;border-radius:2px;}
+  .title-block{text-align:center;width:min(680px,92%);}
+  .cs-sketch{display:block;width:180px;height:auto;margin:0 auto 8px;overflow:visible;}
+  .cs-sketch path,.cs-sketch circle{stroke:#6b6b6b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1s ease forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .hero-title{font-size:62px;font-weight:800;letter-spacing:-.02em;line-height:.94;}
+  .uline{display:block;height:14px;width:300px;margin:6px auto 16px;}
+  .uline path{stroke:#6b6b6b;stroke-width:5;fill:none;stroke-linecap:round;}
+  .hero-sub{font-size:19px;color:var(--ink-soft);max-width:460px;margin:0 auto;line-height:1.5;}
+  .scroll-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);text-align:center;color:#6b6b6b;z-index:6;}
+  .scroll-cue .lbl{font-family:'Mynerve',cursive;font-size:18px;margin-bottom:2px;}
+  .scroll-cue svg{width:22px;height:22px;animation:bob 1.6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+  .toc{opacity:0;transform:translateX(-8px);pointer-events:none;transition:opacity .35s ease,transform .35s ease;}
+  .toc.revealed{opacity:1;transform:none;pointer-events:auto;}
+  @media (max-width:820px){
+    .hero-title{font-size:42px;} .polaroid.photo{width:170px;}
+    .polaroid:not(.m-keep){display:none;}
+    .p-left{left:-40px !important;top:20% !important;} .p-right{right:-40px !important;left:auto !important;top:80% !important;}
+    .uline{width:220px;} .hero-sub{font-size:15px;max-width:270px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-pin{height:auto;} .hero-sticky{position:relative;height:100svh;}
+    .board{transform:none !important;opacity:1 !important;} .piece{opacity:1;animation:none;}
+    .cs-sketch path,.cs-sketch circle{stroke-dashoffset:0;animation:none;} .scroll-cue svg{animation:none;}
+  }
+</style>
+<script defer src="navigation-start.js?v=20261030-cache"></script><style id="project-icon-style">.project-story-icon{display:block;width:100px;height:119px;margin:0 auto 20px;fill:none;stroke:#6b6b6b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.project-story-icon path{stroke-dasharray:1;stroke-dashoffset:1;animation:project-icon-draw 1s ease-out forwards;animation-delay:var(--draw-delay,0s)}@keyframes project-icon-draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.project-story-icon path{animation:none;stroke-dashoffset:0}}</style><script defer src="site-cache.js?v=20261103-review"></script>
+<link rel="stylesheet" href="related-projects.css?v=20261105"><style>.btn-hand{display:inline-block;margin:14px 0 4px;padding:11px 24px;border:2px solid var(--ink);border-radius:140px 12px 140px 12px/12px 140px 12px 140px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:#fff;box-shadow:4px 4px 0 -1px rgba(26,26,26,0.18);transition:background .2s,color .2s,border-color .2s}.btn-hand:hover{background:var(--ink);color:#fff;border-color:var(--ink)}.btn-hand:focus-visible{outline:2px solid #222;outline-offset:5px}</style><style>
+.dakar-content {--max: 750px}
+.dakar-content .body-copy {max-width: 65ch; margin:16px 0 24px; line-height:1.85}
+.dakar-content .chapter {font-size:clamp(23px,3vw,30px);margin:76px 0 18px;line-height:1.35}
+.corridor-scene {position:relative;left:50%;width:min(1000px,calc(100vw - 40px));transform:translateX(-50%);margin:26px 0 34px}
+.corridor-scene img,.corridor-scene video {height:auto;width:100%;border-radius:12px;overflow:hidden}
+.corridor-scene figcaption {max-width:100%;text-align:center}
+@media(max-width:700px){.corridor-scene{width:100%;left:auto;transform:none}.corridor-scene a{overflow-x:auto}.corridor-scene img{width:max(100%,690px);max-width:none}}
+</style><link rel="stylesheet" href="detail-spacing.css">
+</head>
+<body>
+<nav class="toc" aria-label="项目目录"><div class="toc-label">项目目录</div><a href="#overview">项目概述</a><a href="#context">设计背景</a><a href="#music">音乐篇</a><a href="#guide">导览页</a><a href="#art">艺术篇</a><a href="#books">古籍篇</a><a href="#films">三段影像</a><a href="#ending">终篇</a><a href="#process">设计回顾</a></nav>
+<div class="hero-pin" id="heroPin"><div class="hero-sticky"><div class="board" id="board"><div class="top-eyebrow">项目经历 · 数字文化</div><div class="piece pol polaroid photo p-left m-keep" style="left:-60px;top:12%;--r:-6deg;--d:.1s"><picture class="corridor-loop"><source media="(prefers-reduced-motion: reduce)" srcset="assets/corridor/loops/music-ox.jpg" type="image/jpeg"></source><source srcset="assets/corridor/loops/music-ox.webp" type="image/webp"></source><img src="assets/corridor/loops/music-ox.gif" width="240" height="180" alt="音乐篇 · 小牛动态" decoding="async" fetchpriority="low"></picture><div class="cap">音乐篇 · 小牛动态</div></div><div class="piece pol polaroid photo p-right" style="right:-60px;top:38%;--r:6deg;--d:.1s"><picture class="corridor-loop"><source media="(prefers-reduced-motion: reduce)" srcset="assets/corridor/loops/painting-motion.jpg" type="image/jpeg"></source><source srcset="assets/corridor/loops/painting-motion.webp" type="image/webp"></source><img src="assets/corridor/loops/painting-motion.gif" width="240" height="180" alt="艺术篇 · 画作动态" decoding="async" fetchpriority="low"></picture><div class="cap">艺术篇 · 画作动态</div></div><div class="piece pol polaroid photo p-left" style="left:-60px;top:64%;--r:-6deg;--d:.1s"><img src="assets/previews/corridor-slide-05.webp" width="1920" height="1080" alt="唱片资源" decoding="async"><div class="cap">唱片资源</div></div><div class="piece pol polaroid photo p-left" style="left:-60px;top:90%;--r:6deg;--d:.1s"><img src="assets/previews/corridor-slide-06.webp" width="1920" height="1080" alt="画作资源" decoding="async"><div class="cap">画作资源</div></div><div class="piece pol polaroid photo p-right m-keep" style="right:-60px;top:12%;--r:-6deg;--d:.1s"><picture class="corridor-loop"><source media="(prefers-reduced-motion: reduce)" srcset="assets/corridor/loops/guopu-speaking.jpg" type="image/jpeg"></source><source srcset="assets/corridor/loops/guopu-speaking.webp" type="image/webp"></source><img src="assets/corridor/loops/guopu-speaking.gif" width="240" height="180" alt="古籍篇 · 郭璞讲述" decoding="async" fetchpriority="low"></picture><div class="cap">古籍篇 · 郭璞讲述</div></div><div class="piece pol polaroid photo p-left" style="left:-60px;top:38%;--r:6deg;--d:.1s"><img src="assets/previews/corridor-slide-08.webp" width="1920" height="1080" alt="古籍资源" decoding="async"><div class="cap">古籍资源</div></div><div class="piece pol polaroid photo p-right" style="right:-60px;top:64%;--r:-6deg;--d:.1s"><img src="assets/previews/corridor-slide-03.webp" width="1920" height="1080" alt="AI 技术应用" decoding="async"><div class="cap">AI 技术应用</div></div><div class="piece pol polaroid photo p-right" style="right:-60px;top:90%;--r:6deg;--d:.1s"><img src="assets/previews/corridor-slide-09.webp" width="1920" height="1080" alt="整体效果" decoding="async"><div class="cap">整体效果</div></div><div class="piece title-block" style="left:50%;top:48%;--d:0s"><svg class="project-story-icon" viewbox="0 0 120 143" width="100" height="119" aria-hidden="true"><path pathlength="1" style="--draw-delay:0.0s" d="M19 91 Q60 103 102 91 L89 108 Q59 117 32 108 Z"></path><path pathlength="1" style="--draw-delay:0.18s" d="M60 29 L60 91 M55 34 L31 79 L55 79 Z M65 40 L88 80 L65 80 Z"></path><path pathlength="1" style="--draw-delay:0.36s" d="M15 120 Q28 115 40 120 T65 120 T91 120 T113 120"></path><path pathlength="1" style="--draw-delay:0.54s" d="M13 30 Q30 24 43 31 L43 47 Q29 40 13 46 Z M43 31 Q56 23 72 29 L72 45 Q56 40 43 47 M21 34 L34 34 M21 39 L31 39"></path></svg><div class="hero-title">数字资源长廊<br>舟游记</div><svg class="uline" viewbox="0 0 300 14" preserveaspectratio="none"><path d="M5 9 C70 3,130 13,175 7 S260 3,295 8"></path></svg><div class="hero-sub">一叶扁舟，读万卷，游天下<br>让传统文化可看、可感、可体验</div></div><div class="scroll-cue"><div class="lbl">探索项目</div><span>↓</span></div></div></div></div>
+<main class="wrap dakar-content"><header id="overview"><div class="eyebrow">数字文化 × 沉浸式体验 × AIGC</div><h1>数字资源长廊 · 舟游记</h1><dl class="meta"><div><dt>主题</dt><dd>一叶扁舟，读万卷，游天下</dd></div><div><dt>体验载体</dt><dd>数字长廊大屏 · 多媒体资源 · AI 互动装置</dd></div></dl></header><p class="body-copy">《舟游记》是为北京城市图书馆数字资源长廊设计的 AI 互动装置。观众沿着一个叫衍舟的孩子的成长轨迹游览馆藏：出生时先听见音乐，睁开双眼后看见屏风和画作，识字后听古人讲书。等他长成少年，最初在摇篮边出现的帆船，成了载他远行的小舟。</p><p class="design-link"><a class="btn-hand" href="https://js.design/f/5QKbS-?p=bkO4e3SV_6&amp;mode=design" target="_blank" rel="noopener noreferrer">查看设计稿 →</a></p><figure class="doc-figure"><video controls playsinline preload="none" poster="assets/corridor/video-01.jpg" style="display:block;width:100%;height:auto;border-radius:12px" aria-label="舟游记 · 项目动态演示"><source src="assets/corridor/video-01.mp4" type="video/mp4"></source></video><figcaption class="fig-cap">项目动态演示</figcaption></figure><h2 class="chapter" id="context">怎样让馆藏在一面长屏上相遇？</h2><p class="body-copy">一张唱片适合听，一幅画需要细看，一部古籍则往往需要有人领读。如果只按资源类型陈列，观众看到的是几组彼此独立的素材。长屏设计用衍舟的视角串起它们，又为每一篇保留最合适的动作：点景物听歌、点画框看动态、选人物听讲述。</p><p class="body-copy">故事可以顺着年龄往下看，也可以从导览屏风直接进入感兴趣的篇章。每幅长卷左侧的竖排文字交代衍舟此刻的年纪和感受，右侧展开可探索的场景。</p><h2 class="chapter" id="music">音乐篇 · 在摇篮里听见世界</h2><p class="body-copy">衍舟刚刚出生。刺绣的山水之间，水牛低头，蝴蝶振翅，风筝、花木和帆船散落在摇篮周围。这些物象也是五首音乐的点播入口。观众轻触其中一个，原本的花鸟虫鸣让位给曲目，屏上同时出现这首乐曲的介绍。换点另一个物象，前一首音乐和介绍随之收起。</p><figure class="doc-figure corridor-scene"><a href="assets/corridor/scenes/music.webp" target="_blank" rel="noopener"><img src="assets/corridor/scenes/music.webp" width="4800" height="676" alt="音乐篇定稿 · 刺绣物象把可听的音乐放进可触摸的山水里。" loading="lazy" decoding="async"></a><figcaption class="fig-cap">音乐篇定稿 · 刺绣物象把可听的音乐放进可触摸的山水里。</figcaption></figure><p class="body-copy">可点播的五首曲目为《大奶牛》《打花巴掌》《放风筝》《四季歌》《跑旱船》。点播由观众决定，声音随选择切换，一次只听一首。</p><h2 class="chapter" id="guide">导览页 · 两个月，第一次睁开双眼</h2><p class="body-copy">衍舟已经有了自己的名字。随着他睁眼，眼前的四扇屏风徐徐展开，每一扇都是一个入口：音乐、艺术、古籍和非遗。流水与古琴构成导览页的背景音。点选篇章时，画面和声音一起切换；从篇章返回时，屏风重新呈现一级菜单。</p><figure class="doc-figure corridor-scene"><a href="assets/corridor/scenes/guide.webp" target="_blank" rel="noopener"><img src="assets/corridor/scenes/guide.webp" width="4800" height="676" alt="导览页定稿 · 一侧是衍舟的脸，另一侧的四扇屏风供观众选篇。" loading="lazy" decoding="async"></a><figcaption class="fig-cap">导览页定稿 · 一侧是衍舟的脸，另一侧的四扇屏风供观众选篇。</figcaption></figure><h2 class="chapter" id="art">艺术篇 · 爬行的孩子遇见中外画作</h2><p class="body-copy">衍舟开始爬行，中外画作在他的视线里依次铺开。《戴珍珠耳环的少女》和《星月夜》装在画框里，《簪花仕女图》等中国画以卷轴悬挂。横向排列保留了画幅之间的差别，让孩子的探索与观众的视线一起向前。</p><figure class="doc-figure corridor-scene"><a href="assets/corridor/scenes/art.webp" target="_blank" rel="noopener"><img src="assets/corridor/scenes/art.webp" width="4800" height="676" alt="艺术篇定稿 · 画框与卷轴共同构成长屏画廊。" loading="lazy" decoding="async"></a><figcaption class="fig-cap">艺术篇定稿 · 画框与卷轴共同构成长屏画廊。</figcaption></figure><p class="body-copy">观众点中作品，静态画面转为 AI 动态演绎，作品介绍同步弹出。《簪花仕女图》里的人物和仙鹤由此动起来。改点另一幅时，前一段视频和弹窗关闭；停留 30 秒没有操作，画廊恢复初始状态与钟声。</p><h2 class="chapter" id="books">古籍篇 · 五岁的衍舟跟着六位古人读书</h2><p class="body-copy">衍舟初识文字。画面底部的六位人物供观众切换，选中的人出现在中央，由数字人开口讲述，右侧书卷展示相应的典籍。下图定格在东晋郭璞：他为《尔雅》作注，观众可以一边听人物自述，一边看书页。</p><figure class="doc-figure corridor-scene"><a href="assets/corridor/scenes/books.webp" target="_blank" rel="noopener"><img src="assets/corridor/scenes/books.webp" width="4800" height="676" alt="古籍篇定稿 · 郭璞讲述画面，下方保留六位人物入口。" loading="lazy" decoding="async"></a><figcaption class="fig-cap">古籍篇定稿 · 郭璞讲述画面，下方保留六位人物入口。</figcaption></figure><p class="body-copy">六组人物与典籍分别是郭璞《尔雅注》、李清照《金石录后序》、李时珍《本草纲目》、汤显祖《牡丹亭》、宋应星《天工开物》和曹雪芹《红楼梦》。无人点选时，一位讲完便轮到下一位；观众手动选人后，讲述随选择切换。30 秒无操作，装置从当前人物继续轮播。</p><h2 class="chapter" id="films">三段影像 · 衍舟走进书中的故事</h2><h3>六岁 · 京绣</h3><p class="body-copy">衍舟来到京绣工坊，看绣娘在素缎上拍针引线。平金铺出金光，盘金勾出轮廓，打籽绣表现草木的肌理。他俯身看绣面，纹路化为涟漪，方寸绣品成了可以乘鹤、潜海、穿林的天地。</p><figure class="doc-figure corridor-scene"><video controls playsinline preload="none" width="7680" height="1080" style="display:block;width:100%;height:auto;aspect-ratio:64/9" poster="assets/corridor/scenes/jingxiu-final.jpg" aria-label="京绣 · 最终成片" src="https://djw-jingxiu-media.surge.sh/final.mp4"></video><figcaption class="fig-cap">京绣 · 最终成片</figcaption></figure><h4>初版探索｜让观众随舟读一幅绣卷</h4><p>初版让一叶小舟沿画面底部的水纹前行，把整面长屏变成一幅横向展开的绣卷。舟经过绣架旁的人物，也经过放大到山石般大小的牡丹；再往前，仙鹤、凤凰和金龙依次入画。同一条水路把刺绣的人与绣出的纹样连在一起。这一版未被采用，以下保留其中一段。</p><figure class="doc-figure corridor-scene"><video controls playsinline preload="none" width="7680" height="1080" style="display:block;width:100%;height:auto;aspect-ratio:64/9" poster="assets/corridor/scenes/jingxiu-study.jpg" aria-label="第一版方案 · 中段节选（未采用）" src="https://djw-jingxiu-media.surge.sh/study.mp4"></video><figcaption class="fig-cap">第一版方案 · 中段节选（未采用）</figcaption></figure><h3>九岁 · 京戏</h3><p class="body-copy">梦里的锣鼓响起，衍舟与初入梨园的小梅相识。他看小梅清晨练身段、夜里磨唱腔，也看水袖翻上舞台。从《穆桂英挂帅》到《霸王别姬》《贵妃醉酒》和《洛神》，台下反复磨炼的一招一式，在台上有了角色和情感。</p><figure class="doc-figure corridor-scene"><a href="assets/corridor/scenes/opera.webp" target="_blank" rel="noopener"><img src="assets/corridor/scenes/opera.webp" width="4800" height="806" alt="京戏视频引入画面 · 从练功到登台。" loading="lazy" decoding="async"></a><figcaption class="fig-cap">京戏视频引入画面 · 从练功到登台。</figcaption></figure><h3>十二岁 · 版画与地方文献</h3><p class="body-copy">砚台里化开的墨色把衍舟带到清代书坊。画师落笔，工匠将画稿反贴在梨木上，沿墨线刻出衣褶与城楼。上墨、覆纸、刷印，揭纸时刀痕成为画面；衍舟听见马蹄声，随纸上的人物走进汉末故事。</p><figure class="doc-figure corridor-scene"><video controls playsinline preload="none" width="3030" height="426" style="display:block;width:100%;height:auto" poster="assets/corridor/scenes/woodblock.jpg" aria-label="拓笺 · 李笠翁批阅三国志" src="https://djw-jingxiu-media.surge.sh/woodblock.mp4"></video><figcaption class="fig-cap">版画 ·《拓笺—李笠翁批阅三国志》</figcaption></figure><h2 class="chapter" id="ending">终篇 · 十五岁，读万卷，游天下</h2><p class="body-copy">摇篮里的婴儿已是十五岁的少年。衍舟手捧书卷乘舟远去，耳边的童谣、见过的名画与古人的文字，在这里汇成同一段成长记忆。海浪声伴随终幕，观众可以按“重游一遍”回到第一篇；无人操作 30 秒，长廊也会自动回到首屏，迎接下一位观众。</p><figure class="doc-figure corridor-scene"><a href="assets/corridor/scenes/ending.webp" target="_blank" rel="noopener"><img src="assets/corridor/scenes/ending.webp" width="4800" height="676" alt="终篇定稿 · 衍舟携书远行，“重游一遍”把旅程接回开头。" loading="lazy" decoding="async"></a><figcaption class="fig-cap">终篇定稿 · 衍舟携书远行，“重游一遍”把旅程接回开头。</figcaption></figure><h2 class="chapter" id="process">设计回顾与制作过程</h2><p class="body-copy">从单屏回看整个空间，可以看到不同篇章怎样沿长廊展开。下图是用于汇报的空间方案效果图。</p><figure class="doc-figure" data-reveal><a href="assets/corridor/slide-09.webp" target="_blank" rel="noopener"><img src="assets/corridor/slide-09.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="数字资源长廊 · 整体空间效果图"></a><figcaption class="fig-cap">数字资源长廊 · 空间方案效果图</figcaption></figure><h3 id="installation">实际上屏效果</h3>
+<p class="body-copy">在现场镜头里，可以看到画卷沿着实体屏幕展开时的尺度，以及各段画面在长廊中的位置。</p>
+<figure class="doc-figure"><video controls playsinline preload="none" width="568" height="320" poster="assets/corridor/installation.jpg" aria-label="舟游记数字资源长廊现场实拍" style="display:block;width:100%;height:auto;border-radius:12px"><source src="assets/corridor/installation.mp4" type="video/mp4"></video><figcaption class="fig-cap">数字资源长廊现场实拍 · 3 分 10 秒</figcaption></figure>
+<h3>AI 如何参与制作</h3><p class="body-copy">脚本先确定人物、场景和分镜，团队再从生成的图像中选定主视觉，作为视频延展的起点。古籍篇把语音和数字人口型配合起来；长屏输出前，再对素材做高清放大，检查画作纹理与人物轮廓。</p><figure class="doc-figure"><a href="assets/corridor/ai-technology.jpg" target="_blank" rel="noopener"><img src="assets/corridor/ai-technology.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="舟游记 AI 技术应用：脚本创作、AI 生图、生视频、数字人像与高清放大"></a><figcaption class="fig-cap">制作汇报图 · 脚本、生图、视频、数字人和大屏输出。</figcaption></figure><h3>制作演示</h3><figure class="doc-figure"><video controls playsinline preload="none" poster="assets/corridor/video-02.jpg" style="display:block;width:100%;height:auto;border-radius:12px"><source src="assets/corridor/video-02.mp4" type="video/mp4"></source></video><figcaption class="fig-cap">AI 生成制作过程演示</figcaption></figure><figure class="doc-figure"><video controls playsinline preload="none" poster="assets/corridor/video-03.jpg" style="display:block;width:100%;height:auto;border-radius:12px"><source src="assets/corridor/video-03.mp4" type="video/mp4"></source></video><figcaption class="fig-cap">数字资源长廊 · 资源与方案演示</figcaption></figure><section class="related-projects" aria-label="更多项目"><h2>更多项目</h2><div class="related-grid"><a class="related-card" href="case-dakar.html"><img src="assets/previews/dakar-image2.jpg" alt="达喀尔青年奥运会" loading="lazy"><div><h3>达喀尔青年奥运会</h3><p>The Teranga Beat将塞内加尔鼓乐文化融入 AI 互动体验。</p></div></a><a class="related-card" href="case-yiwu.html"><img src="assets/yiwu/slide-01-card.jpg" alt="世界义乌 APP" loading="lazy"><div><h3>世界义乌 APP</h3><p>连接全球商贸的智能助手 · 独立负责界面与交互设计，20+ 智能体与生成式功能体验。</p></div></a><a class="related-card" href="case-fosun.html"><img src="assets/previews/fosun-slide-07-card.webp" alt="复星旅文AI G.O" loading="lazy"><div><h3>复星旅文AI G.O</h3><p>全场景 AI 度假智能体 · 统一对话式界面串联四个品牌，从体验策略到云栖大会发布。</p></div></a><a class="related-card" href="case-paris.html"><img src="assets/paris/04-episodes-card.jpg" alt="巴黎之旅 · 阿里云奥运 AI 创新" loading="lazy"><div><h3>巴黎之旅 · 阿里云奥运 AI 创新</h3><p>「巴黎之旅」六集奥运品牌系列片 · 把 AIGC 风格转绘、数字人与图生视频带上奥运舞台。</p></div></a></div></section><footer class="site-footer dakar-footer"><a href="index.html#case-studies">← 返回项目经历</a><span>© 丁佳伟 2026</span></footer></main>
+<script src="dakar.js?v=20261102-qoder"></script>
+<div class="lightbox-overlay" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+<button class="lightbox-close" id="lightboxClose" aria-label="关闭图片">✕</button>
+<img id="lightboxImg" src="" alt="">
+<div class="lightbox-hint">点击任意处或按 Esc 关闭</div>
+</div>
+<script>
+(function() {
+  var overlay = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  var closeBtn = document.getElementById('lightboxClose');
+  if (!overlay || !lbImg) return;
+  document.querySelectorAll('figure').forEach(function(fig) {
+    if (fig.querySelector('img')) fig.classList.add('has-zoom');
+  });
+  function openLightbox(src, alt) {
+    lbImg.src = src; lbImg.alt = alt || '';
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function(e) {
+    var img = e.target.closest && e.target.closest('figure img');
+    if (img) {
+      e.preventDefault();
+      var a = img.closest('a');
+      var src = (a && a.getAttribute('href')) || img.currentSrc || img.src;
+      openLightbox(src, img.alt);
+    }
+  });
+  overlay.addEventListener('click', function() { closeLightbox(); });
+  if (closeBtn) closeBtn.addEventListener('click', function(e) { e.stopPropagation(); closeLightbox(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
+<script>
+document.querySelectorAll('.corridor-scene video').forEach(function(video) {
+  var frame = document.createElement('div');
+  frame.style.cssText = 'position:relative;border-radius:12px;overflow:hidden';
+  video.before(frame);
+  frame.appendChild(video);
+  var toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.style.cssText = 'position:absolute;inset:0 0 44px;width:100%;border:0;padding:0;background:transparent;cursor:pointer;border-radius:12px 12px 0 0';
+  function sync() { toggle.setAttribute('aria-label', video.paused ? '播放视频' : '暂停视频'); }
+  toggle.addEventListener('click', function() {
+    if (video.paused) video.play().catch(function() { sync(); });
+    else video.pause();
+  });
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  video.addEventListener('ended', sync);
+  sync();
+  frame.appendChild(toggle);
+});
+</script>
+</body>
+</html>

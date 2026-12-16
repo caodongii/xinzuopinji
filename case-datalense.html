@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>北京城市图书馆 Datalense · 数据可视化系统 — 丁佳伟</title>
+<link rel="icon" type="image/png" href="assets/jw-favicon-20261027.png">
+<meta name="description" content="北京城市图书馆 Datalense 数据可视化系统：三维GIS与实时渲染打造沉浸式数字孪生空间，荣获 A’ Design Award 界面、交互与用户体验设计类别铂金奖。">
+
+<script defer src="case-nav.js?v=20261103-review"></script>
+
+
+
+<style>@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-2.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-3.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-4.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-5.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Mynerve';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-6.ttf) format('truetype');
+}
+
+/* ══════════════════════════════════════════════════════════
+   case-base.css — shared chrome for case-study subpages.
+   Pairs with dakar.css (content column, figures, grids, lightbox)
+   and case-nav.js?v=20261029-perf (injects site nav + footer). Keeps the same
+   visual language as case-dakar.html: Manrope, ink #1a1a1a,
+   rule #ececec, frame-bg #f6f5f3, centred reading column.
+   ══════════════════════════════════════════════════════════ */
+:root {
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-faint: #888;
+  --accent: #1a1a1a;
+  --rule: #ececec;
+  --frame-bg: #f6f5f3;
+  --max: 720px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: #fbfbfa;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+/* .wrap: the shared nav makes <body> a flex column; a definite width +
+   min-width:0 keep the centred reading column pinned to --max. */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; width: 100%; min-width: 0; }
+
+/* ── Side table of contents — pinned toward the window's LEFT edge. ── */
+.toc {
+  display: none;
+  position: fixed;
+  top: 140px;
+  left: clamp(24px, 4vw, 72px);
+  width: 150px;
+  z-index: 20;
+}
+.toc-label {
+  font-size: 11px; font-weight: 400; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px;
+}
+.toc a {
+  display: block;
+  font-size: 13px; color: var(--ink-faint); text-decoration: none;
+  padding: 5px 0 5px 14px;
+  border-left: 2px solid var(--rule);
+  transition: color 0.15s, border-color 0.15s;
+}
+.toc a:hover { color: var(--ink); border-left-color: var(--ink); }
+.toc a.active { color: var(--ink); border-left-color: var(--ink); font-weight: 600; }
+.toc { opacity: 0; transform: translateX(-8px); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+.toc.revealed { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ── Header block ── */
+.eyebrow {
+  font-size: 12px; font-weight: 400; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 20px;
+}
+h1 {
+  font-size: 40px; line-height: 1.25; font-weight: 600;
+  letter-spacing: -0.01em; margin-bottom: 36px;
+}
+.meta {
+  display: flex; flex-wrap: wrap; gap: 8px 48px;
+  padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin-bottom: 28px;
+}
+.meta div { font-size: 15px; }
+.meta dt { color: var(--ink-faint); font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
+.meta dd { color: var(--ink); font-weight: 400; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 56px; }
+.jump a { font-size: 13px; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; }
+.jump a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Hero image (full-bleed within column) ── */
+.hero { width: 100%; border-radius: 12px; display: block; margin-bottom: 72px; }
+
+/* ── Sections ── */
+section { margin-bottom: 96px; }
+.lead { font-size: 18px; font-weight: 500; color: var(--ink); line-height: 1.65; margin-bottom: 14px; }
+
+/* ── Closing two-col box ── */
+.closing-box {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  background: var(--frame-bg); border-radius: 16px; padding: 36px;
+}
+.closing-box h3 { margin-top: 0; }
+@media (max-width: 640px) { .closing-box { grid-template-columns: 1fr; } }
+
+/* ── Scroll-triggered reveal (same logic as index.html / case-dakar) ── */
+[data-reveal] { opacity: 1; transform: none; }
+[data-reveal].await-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].await-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media (min-width: 1100px) {
+  .toc { display: block; }
+  .jump { display: none; }
+}
+@media (max-width: 768px) {
+  h1 { font-size: 30px; }
+  .lead { font-size: 16px; }
+  section { margin-bottom: 64px; }
+}
+
+.dakar-content{--max:800px}.dakar-content header{padding-top:56px}.dakar-content h1{font-size:clamp(30px,4vw,40px)}.dakar-content .chapter{margin:100px 0 36px;font-size:30px;scroll-margin-top:100px}.dakar-content h3{font-size:19px;line-height:1.6;margin:42px 0 20px;font-weight:600;overflow-wrap:anywhere}.dakar-content .body-copy{font-size:16px;line-height:1.95;margin:24px 0;color:#555}.doc-figure{margin:24px 0 36px}.doc-figure a{display:block}.doc-figure img{display:block;width:100%;height:auto;border-radius:12px}.doc-figure.portrait{max-width:420px;margin-inline:auto}.doc-figure a:focus-visible{outline:2px solid #222;outline-offset:5px;border-radius:12px}.missing-media{padding:14px 16px;background:#f0efeb;border-radius:10px;color:#777;font-size:12px;overflow-wrap:anywhere;margin:12px 0}.missing-media span{display:block;font-size:13px;color:#555;margin-bottom:4px}.dakar-footer{display:flex;justify-content:space-between;gap:20px;padding:64px 0;font-size:13px;color:#888}.dakar-footer a{color:#333;text-decoration:none}.dakar-footer a:hover{color:#888}.title-block .hero-title{font-size:clamp(35px,5vw,64px)}.toc{z-index:20}.dakar-content [data-reveal]{opacity:1;transform:none}.dakar-content [data-reveal].await-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.dakar-content [data-reveal].is-visible{opacity:1;transform:none}@media(max-width:768px){.dakar-content .chapter{margin-top:64px;font-size:26px}.dakar-content .body-copy{font-size:15px}.dakar-content h3{font-size:18px}.dakar-content .doc-figure{margin-block:18px 28px}.dakar-footer{flex-direction:column}.board .photo{max-width:130px}.hero-sub{max-width:230px;margin:auto}}@media(prefers-reduced-motion:reduce){.dakar-content [data-reveal].await-reveal{opacity:1;transform:none;transition:none}}
+
+.delivery-film video{display:block;width:100%;height:auto;max-height:75svh;object-fit:contain;border-radius:12px;background:#111}.delivery-showcase figcaption{font-size:13px;line-height:1.6;color:#888;margin-top:12px;text-align:center}.delivery-report{display:inline-block;color:#333;font-size:14px;text-decoration:none;border-bottom:1px solid #bbb;padding-bottom:4px}.delivery-report:hover{color:#888}.delivery-report:focus-visible{outline:2px solid #222;outline-offset:5px}
+
+.fig-cap{font-size:13px;line-height:1.6;color:#888;margin-top:10px;text-align:center}.fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0 40px;align-items:start}.fig-grid .doc-figure{margin:0}.fig-grid.sq,.fig-grid.ph{grid-template-columns:repeat(4,1fr);gap:14px}.fig-grid.sq .fig-cap,.fig-grid.ph .fig-cap{font-size:12px;margin-top:8px}.fig-grid.flow{grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 36px}.fig-grid.flow .doc-figure img{border-radius:8px}.fig-grid.ph{gap:8px;margin:16px 0 32px}.fig-grid.ph .doc-figure img{border-radius:8px}.fig-grid.ph .fig-cap{margin-top:6px}@media(max-width:768px){.fig-grid{grid-template-columns:1fr;gap:16px;margin:20px 0 30px}.fig-grid.sq,.fig-grid.ph{grid-template-columns:repeat(2,1fr)}.fig-grid.flow{grid-template-columns:repeat(2,1fr);gap:8px}}
+.fig-grid.five{grid-template-columns:repeat(5,1fr);gap:12px;margin:24px 0 36px;align-items:start}.fig-grid.five .cell h3{margin:0 0 10px;font-size:14px;line-height:1.4;text-align:center;font-weight:600}.fig-grid.five .doc-figure{margin:0}.fig-grid.five .fig-cap{font-size:12px;margin-top:6px}@media(max-width:768px){.fig-grid.five{grid-template-columns:repeat(3,1fr);gap:10px}}figure img{cursor:zoom-in;transition:filter .2s ease}figure.has-zoom{position:relative}figure.has-zoom:hover img{filter:brightness(.95)}figure.has-zoom::after{content:"\2922";position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:8px;background:rgba(26,26,26,.6);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s ease;pointer-events:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:3}figure.has-zoom:hover::after{opacity:1}.lightbox-overlay{position:fixed;inset:0;z-index:100001;background:rgba(18,16,15,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:44px;opacity:0;pointer-events:none;transition:opacity .28s ease}.lightbox-overlay.open{opacity:1;pointer-events:auto}.lightbox-overlay img{max-width:94vw;max-height:90vh;width:auto;height:auto;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.55);transform:scale(.97);transition:transform .28s cubic-bezier(.16,1,.3,1)}.lightbox-overlay.open img{transform:scale(1)}.lightbox-close{position:fixed;top:20px;right:24px;width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .15s ease}.lightbox-close:hover{background:rgba(255,255,255,.3)}.lightbox-hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.62);font-size:12px;letter-spacing:.02em;pointer-events:none}@media(max-width:768px){figure.has-zoom::after{display:none}.lightbox-overlay{padding:16px}.lightbox-hint{display:none}}
+@media (hover:hover) and (pointer:fine) {
+  html, body, body * { cursor: url('assets/cursor.svg') 9 9, auto !important; }
+  input, textarea, [contenteditable='true'] { cursor: text !important; }
+}
+
+@media (hover:hover) and (pointer:fine) {
+  :is(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, [data-zoom], figure.has-zoom),
+  :is(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, [data-zoom], figure.has-zoom) * {
+    cursor: pointer !important;
+  }
+}
+</style>
+<style>/* ══ Pinboard intro — full-viewport board with diagonal edge polaroids that
+     scales + fades on scroll to hand off to the case study below. Grey (#6b6b6b)
+     is used ONLY on the hand-drawn sketch / underline / cue — never body text.
+     No tape. Landscape (4:3) polaroids for this dashboard project. ══ */
+  .hero-pin{position:relative;height:200vh;}
+  .hero-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .board{position:relative;width:100%;height:100svh;}
+  .top-eyebrow{position:absolute;top:70px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);z-index:5;white-space:nowrap;}
+  .piece{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));opacity:0;animation:floatin .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s);}
+  @keyframes floatin{from{opacity:0;transform:translate(-50%,calc(-50% + 24px)) rotate(var(--r,0deg)) scale(.95);}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1);}}
+  .pol{transform:translateY(-50%) rotate(var(--r,0deg));animation-name:polfloat;}
+  @keyframes polfloat{from{opacity:0;transform:translateY(calc(-50% + 22px)) rotate(var(--r,0deg));}to{opacity:1;transform:translateY(-50%) rotate(var(--r,0deg));}}
+  .polaroid{background:#fff;padding:9px 9px 6px;border-radius:2px;box-shadow:0 3px 9px rgba(0,0,0,0.08);}
+  .polaroid .cap{font-family:'Mynerve',cursive;font-size:14.5px;color:var(--ink-soft);text-align:center;margin-top:7px;line-height:1.1;}
+  .polaroid.photo{width:240px;}
+  .polaroid.photo img,.polaroid.photo video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee;border-radius:2px;}
+  .title-block{text-align:center;width:min(680px,92%);}
+  .cs-sketch{display:block;width:180px;height:auto;margin:0 auto 8px;overflow:visible;}
+  .cs-sketch path,.cs-sketch circle{stroke:#6b6b6b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1s ease forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .hero-title{font-size:62px;font-weight:800;letter-spacing:-.02em;line-height:.94;}
+  .uline{display:block;height:14px;width:300px;margin:6px auto 16px;}
+  .uline path{stroke:#6b6b6b;stroke-width:5;fill:none;stroke-linecap:round;}
+  .hero-sub{font-size:19px;color:var(--ink-soft);max-width:460px;margin:0 auto;line-height:1.5;}
+  .scroll-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);text-align:center;color:#6b6b6b;z-index:6;}
+  .scroll-cue .lbl{font-family:'Mynerve',cursive;font-size:18px;margin-bottom:2px;}
+  .scroll-cue svg{width:22px;height:22px;animation:bob 1.6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+  .toc{opacity:0;transform:translateX(-8px);pointer-events:none;transition:opacity .35s ease,transform .35s ease;}
+  .toc.revealed{opacity:1;transform:none;pointer-events:auto;}
+  @media (max-width:820px){
+    .hero-title{font-size:42px;} .polaroid.photo{width:170px;}
+    .polaroid:not(.m-keep){display:none;}
+    .p-left{left:-40px !important;top:20% !important;} .p-right{right:-40px !important;left:auto !important;top:80% !important;}
+    .uline{width:220px;} .hero-sub{font-size:15px;max-width:270px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-pin{height:auto;} .hero-sticky{position:relative;height:100svh;}
+    .board{transform:none !important;opacity:1 !important;} .piece{opacity:1;animation:none;}
+    .cs-sketch path,.cs-sketch circle{stroke-dashoffset:0;animation:none;} .scroll-cue svg{animation:none;}
+  }
+</style>
+<script defer src="navigation-start.js?v=20261030-cache"></script><style id="project-icon-style">.project-story-icon{display:block;width:100px;height:119px;margin:0 auto 20px;fill:none;stroke:#6b6b6b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.project-story-icon path{stroke-dasharray:1;stroke-dashoffset:1;animation:project-icon-draw 1s ease-out forwards;animation-delay:var(--draw-delay,0s)}@keyframes project-icon-draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.project-story-icon path{animation:none;stroke-dashoffset:0}}</style><script defer src="site-cache.js?v=20261103-review"></script>
+<link rel="stylesheet" href="related-projects.css?v=20261105"><link rel="stylesheet" href="detail-spacing.css">
+</head>
+<body>
+<main class="wrap dakar-content"><header id="overview"><div class="eyebrow">三维GIS × 实时渲染 × 数字孪生</div><h1>北京城市图书馆 Datalense<br>数据可视化系统</h1><dl class="meta"><div><dt>荣誉</dt><dd>A’ Design Award 界面、交互与用户体验设计类别铂金奖（该类别唯一最高奖） · 金芦苇工业设计奖 · 首届“越来越好”国际设计大赛终评入围</dd></div><div><dt>发起</dt><dd>北京市文化发展中心 × 北京城市副中心图书馆</dd></div><div><dt>落位</dt><dd>城市副中心 B1 地铁站口及商务中心入口</dd></div></dl><nav class="jump" style="display:flex"><a href="#plan">执行与规划</a><a href="#innovation">功能与体验创新</a><a href="#sensory">感官创意</a><a href="#aigc">AI 辅助运营</a><a href="#datav">数据对接与融合</a><a href="#control">面板控制</a><a href="#xr">体验升级</a><a href="#closing">成果与报道</a></nav></header><p class="body-copy" data-reveal>在数字化与智能化飞速发展的时代，公共空间的创新设计已成为提升城市文化活力与公众参与度的关键。北京城市图书馆数字系统项目由北京市文化发展中心与北京城市副中心图书馆联合发起，位于城市副中心B1地铁站口及商务中心入口。</p><figure class="doc-figure" data-reveal><img src="assets/datalense/slide-01.jpg" width="1600" height="1132" loading="lazy" decoding="async" alt="北京城市图书馆数据可视化系统 · 主视觉"><figcaption class="fig-cap">北京城市图书馆数据可视化系统 · 主视觉</figcaption></figure><p class="body-copy" data-reveal>在本项目中，设计团队以数据可视化系统为载体，运用三维GIS和实时渲染技术，将图书馆的建筑与环境转化为沉浸式的3D数字化空间。打破传统图书馆的时空限制，为公众带来全新的视觉与互动感受。</p><p class="body-copy" data-reveal>在本届意大利A'设计奖（A' Design Award）比赛中，北京城市图书馆数据可视化系统从来自114个国家和地区的约10,250件作品中脱颖而出，荣获界面、交互与用户体验设计类别的最高奖项——铂金奖，并且是该类别唯一的最高奖得主。该奖项被誉为“欧洲设计界的奥斯卡”，是全球最具影响力的设计奖项之一，自2010年成立以来已成为设计行业的重要标杆。</p><p class="body-copy" data-reveal>系统在首届“越来越好”国际设计大赛中入围终评，该赛事由中央广播电视总台及广东省、广州市、深圳市人民政府共同指导，入围结果体现了业内对其设计创新性的认可。此外，系统还获得了立足雄安新区、具有国际影响力的金芦苇工业设计奖，该奖项致力于表彰能够引领产业发展、提升生活品质的设计。这两项成绩共同反映出该系统在设计专业性与人文前瞻性方面获得的国内外肯定。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-02.jpg" target="_blank" rel="noopener" aria-label="放大查看：金芦苇工业设计奖"><img src="assets/datalense/slide-02.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="金芦苇工业设计奖"></a><figcaption class="fig-cap">金芦苇工业设计奖</figcaption></figure><h2 class="chapter" id="plan" data-reveal>多维数据形态承载各类场景需求</h2><p class="body-copy" data-reveal>设计理念以多功能、多维度可视化为核心，针对不同时段和特定事件，提供定制化的内容展示，助力公众拓宽视野、提升文化素养。基于上述设计理念，从以下几个关键领域开展设计动作。</p><h3 data-reveal>1. 执行与规划</h3><p class="body-copy" data-reveal>项目流程涵盖前期调研、需求转化、视觉设计、大屏建设与验收五大环节。前期调研明确展示目标与硬件需求；需求转化阶段通过可行性研究细化需求；视觉设计聚焦信息架构与交互优化；大屏建设完成DataV搭建及蓝图编辑；以确保达到验收标准。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-03.jpg" target="_blank" rel="noopener" aria-label="放大查看：项目流程五大环节"><img src="assets/datalense/slide-03.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="项目流程：前期调研、需求转化、视觉设计、大屏建设与验收"></a><figcaption class="fig-cap">项目流程 · 五大环节</figcaption></figure><h2 class="chapter" id="innovation" data-reveal>2. 功能与体验创新</h2><h3 data-reveal>创新功能一：互动体验地图</h3><p class="body-copy" data-reveal>为确保图书馆大屏设计精准契合用户需求，设计团队通过绘制互动体验地图，系统化梳理用户从进馆到离馆的全流程交互体验，针对性优化了大屏功能布局与交互设计，为用户打造高效、便捷、沉浸式的智慧化体验。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-04.jpg" target="_blank" rel="noopener" aria-label="放大查看：互动体验地图"><img src="assets/datalense/slide-04.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="互动体验地图 · 用户从进馆到离馆的全流程交互梳理"></a><figcaption class="fig-cap">互动体验地图</figcaption></figure><h3 data-reveal>创新功能二：馆内空间漫游</h3><p class="body-copy" data-reveal>为解决传统图书馆空间复杂、资源分布分散导致的用户查找困难问题，设计团队借助数字孪生、GIS和实时渲染技术，将图书馆的建筑结构、功能分区和资源分布以三维空间呈现，帮助用户快速定位目标区域和资源，提升空间认知效率。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-05.jpg" target="_blank" rel="noopener" aria-label="放大查看：馆内空间漫游"><img src="assets/datalense/slide-05.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="馆内空间漫游 · 三维空间呈现建筑结构、功能分区与资源分布"></a><figcaption class="fig-cap">馆内空间漫游</figcaption></figure><figure class="doc-figure"><video controls playsinline preload="none" poster="assets/datalense/video-01.jpg" style="display:block;width:100%;height:auto;border-radius:12px" aria-label="馆内空间漫游演示视频一"><source src="https://djw-media.surge.sh/datalense/video-01.mp4" type="video/mp4">你的浏览器不支持视频播放，<a href="https://djw-media.surge.sh/datalense/video-01.mp4">点击查看视频</a>。</video><figcaption class="fig-cap">馆内空间漫游 · 演示 1</figcaption></figure><figure class="doc-figure"><video controls playsinline preload="none" poster="assets/datalense/video-02.jpg" style="display:block;width:100%;height:auto;border-radius:12px" aria-label="馆内空间漫游演示视频二"><source src="https://djw-media.surge.sh/datalense/video-02.mp4" type="video/mp4">你的浏览器不支持视频播放，<a href="https://djw-media.surge.sh/datalense/video-02.mp4">点击查看视频</a>。</video><figcaption class="fig-cap">馆内空间漫游 · 演示 2</figcaption></figure><h2 class="chapter" id="sensory" data-reveal>3. 感官创意</h2><h3 data-reveal>感官设计1：色彩分析</h3><p class="body-copy" data-reveal>色彩设计以“自然与科技共生”为核心理念，通过建筑的原木色、森林绿及天空蓝等自然色谱构建沉浸式基调，既传递温暖质朴的自然氛围，又利用绿色舒缓特性缓解视觉疲劳。设计将叶脉、山脉等自然符号抽象为几何线条与数字化微交互，结合冷色调数据图表与暖色光晕的动态平衡，赋予科技界面以人文温度。通过色彩心理学应用与自然美学的现代化转译，最终达到功能效率、美学价值与生态隐喻的统一。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-06.jpg" target="_blank" rel="noopener" aria-label="放大查看：色彩分析"><img src="assets/datalense/slide-06.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="感官设计 · 色彩分析：自然与科技共生的色谱"></a><figcaption class="fig-cap">感官设计 · 色彩分析</figcaption></figure><h3 data-reveal>感官设计2：模型互动</h3><p class="body-copy" data-reveal>设计精准还原了图书馆空间。项目启动时，团队收集现场照片结构图和视频，依此构建模型，经UV展开、法线和AO贴图烘培，绘制材质纹理，使模型细节逼真。借助Unreal Engine，制作高质量材质球，还原场景质感。打造蓝图Actor实现交互，通过3D仿真、数字孪生技术映射真实物理环境，为读者提供逼真的视觉效果和沉浸式体验。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-07.jpg" target="_blank" rel="noopener" aria-label="放大查看：模型互动"><img src="assets/datalense/slide-07.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="感官设计 · 模型互动：Unreal Engine 材质与蓝图交互"></a><figcaption class="fig-cap">感官设计 · 模型互动</figcaption></figure><figure class="doc-figure"><video controls playsinline preload="none" poster="assets/datalense/video-03.jpg" style="display:block;width:100%;height:auto;border-radius:12px" aria-label="模型互动演示视频"><source src="https://djw-media.surge.sh/datalense/video-03.mp4" type="video/mp4">你的浏览器不支持视频播放，<a href="https://djw-media.surge.sh/datalense/video-03.mp4">点击查看视频</a>。</video><figcaption class="fig-cap">模型互动 · 演示</figcaption></figure><h3 data-reveal>感官设计3：地理可视化</h3><p class="body-copy" data-reveal>北京城市图书馆的“一体两翼”地图效果设计，巧妙地融合了地理数据可视化技术，为图书馆的数字化展示提供了创新的视角。该设计通过雷达扫描、场景管理器、散点图、柱状图、轨迹线、气泡线、平行层等多种数据可视化工具，直观展示图书馆地理分布和数据运营。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-08.jpg" target="_blank" rel="noopener" aria-label="放大查看：地理可视化"><img src="assets/datalense/slide-08.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="感官设计 · 地理可视化：一体两翼地图效果"></a><figcaption class="fig-cap">感官设计 · 地理可视化</figcaption></figure><h2 class="chapter" id="aigc" data-reveal>4. AI辅助运营内容制作</h2><p class="body-copy" data-reveal>设计团队运用3D模型和动画等全流程创作，结合AIGC技术在系统中设计展示昼夜交替、四季变换、打卡地推荐、节日主题等多种文旅融合场景，吸引众多游客前往打卡体验。</p><figure class="doc-figure"><video controls playsinline preload="none" poster="assets/datalense/video-04.jpg" style="display:block;width:100%;height:auto;border-radius:12px" aria-label="四季变换等文旅融合场景演示视频"><source src="https://djw-media.surge.sh/datalense/video-04.mp4" type="video/mp4">你的浏览器不支持视频播放，<a href="https://djw-media.surge.sh/datalense/video-04.mp4">点击查看视频</a>。</video><figcaption class="fig-cap">昼夜交替 · 四季变换等文旅融合场景</figcaption></figure><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-09.jpg" target="_blank" rel="noopener" aria-label="放大查看：AI辅助运营内容"><img src="assets/datalense/slide-09.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="AI辅助运营内容制作 · 文旅融合场景"></a><figcaption class="fig-cap">AI 辅助运营内容制作</figcaption></figure><h2 class="chapter" id="datav" data-reveal>5. 资源数据对接与融合</h2><h3 data-reveal>大屏搭建</h3><p class="body-copy" data-reveal>阿里云DataV是一款AI驱动的全链路数据可视化平台，包含四大模块：DataV-Board（160+组件支持AI生成看板）、DataV-Note（智能多模分析协同）、DataV-TwinFabric（自研三维数字孪生引擎）、DataV-Atlas（海量空间数据分析），通过大模型生成、低代码交互和云原生引擎技术，实现从业务监控到空间仿真的多场景可视化快速搭建，显著降低专业应用开发门槛。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-10.jpg" target="_blank" rel="noopener" aria-label="放大查看：DataV 大屏搭建"><img src="assets/datalense/slide-10.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="阿里云 DataV 四大模块与大屏搭建"></a><figcaption class="fig-cap">大屏搭建 · DataV 四大模块</figcaption></figure><p class="body-copy" data-reveal>此次合作凭借其丰富的图表组件和多元数据源接入能力（包括数据库、文件、API等），实现高效的数据处理、展示与传输。通过交互功能与自定义样式灵活分析数据，实现个性化大屏设计。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-11.jpg" target="_blank" rel="noopener" aria-label="放大查看：个性化大屏设计"><img src="assets/datalense/slide-11.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="多元数据源接入与个性化大屏设计"></a><figcaption class="fig-cap">数据接入 · 个性化大屏</figcaption></figure><h3 data-reveal>蓝图编辑</h3><p class="body-copy" data-reveal>项目中通过可视化编程的蓝图实现交互功能，提升用户体验。编辑界面导入丰富的蓝图节点，作为交互逻辑的基础。通过编辑节点、连线、变量和事件，将它们组织到故事线中，构建完整的交互流程。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-12.jpg" target="_blank" rel="noopener" aria-label="放大查看：蓝图编辑"><img src="assets/datalense/slide-12.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="蓝图编辑 · 节点、连线、变量与事件组织成故事线"></a><figcaption class="fig-cap">蓝图编辑 · 交互逻辑</figcaption></figure><h2 class="chapter" id="control" data-reveal>6. WebSocket在DataV面板控制中的应用</h2><p class="body-copy" data-reveal>通过WebSocket协议实现Pad界面与大屏的通信，控制大屏内容切换。同时，在编辑器中运行项目，利用调试工具检查错误并优化蓝图设置，确保交互效果符合预期，实现面板与大屏的高效联动。</p><h3 data-reveal>控制方式1：Pad端操控大屏</h3><p class="body-copy" data-reveal>通过定制无线控制web端应用，Pad实现对大屏内容的即时切换与管理，操作流畅且响应迅速。直观的用户界面降低了操作复杂性，提升了图书馆的互动性和展示灵活性，为数字化服务提供高效支持。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-13.jpg" target="_blank" rel="noopener" aria-label="放大查看：Pad端操控大屏"><img src="assets/datalense/slide-13.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Pad 端无线控制大屏内容切换"></a><figcaption class="fig-cap">Pad 端操控大屏</figcaption></figure><h3 data-reveal>控制方式2：交互触摸大屏</h3><p class="body-copy" data-reveal>读者通过触摸屏幕直接与图书馆数字化内容互动，进行信息查询、图像浏览和视频播放等功能，显著提升交互性和信息获取的直观性与丰富度。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-14.jpg" target="_blank" rel="noopener" aria-label="放大查看：交互触摸大屏"><img src="assets/datalense/slide-14.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="读者触摸大屏进行信息查询、图像浏览与视频播放"></a><figcaption class="fig-cap">交互触摸大屏</figcaption></figure><h2 class="chapter" id="xr" data-reveal>7. 多维技术体验升级</h2><p class="body-copy" data-reveal>大屏支持多端口访问，兼容Pad、手机、XR头显等设备，实现跨平台互动。结合地铁口超大空间的XR沙盘效果，搭配屏内音效和电影级镜头，将虚拟信息融入现实，提升公共空间的功能和美学，促进文化交流与社区参与。</p><h3 data-reveal>体验点1：沙盘探索系统</h3><p class="body-copy" data-reveal>联动实体沙盘与Pad触控设备，读者可查询沙盘展示内容（如区域分布、藏书位置、特色展览等），并触发沙盘光影变化（如高亮显示特定区域、环境变化模拟）。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-15.jpg" target="_blank" rel="noopener" aria-label="放大查看：沙盘探索系统"><img src="assets/datalense/slide-15.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="实体沙盘联动 Pad 触控的沙盘探索系统"></a><figcaption class="fig-cap">沙盘探索系统</figcaption></figure><h3 data-reveal>体验点2：XR场景互动</h3><p class="body-copy" data-reveal>基于高保真建模和实时渲染技术，XR头显结合6DoF交互追踪，为用户打造沉浸式数字文化之旅。用户在虚拟环境中自由探索，通过头部追踪和手势识别与数字化内容自然交互，实现从静态浏览到动态探索的转变。</p><figure class="doc-figure" data-reveal><a href="assets/datalense/slide-16.jpg" target="_blank" rel="noopener" aria-label="放大查看：XR场景互动"><img src="assets/datalense/slide-16.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="XR 头显结合 6DoF 交互追踪的沉浸式数字文化之旅"></a><figcaption class="fig-cap">XR 场景互动</figcaption></figure><h2 class="chapter" id="closing" data-reveal>成果与报道</h2><p class="body-copy" data-reveal>2024年1月，本项目作为首都文化创新成果亮相新闻发布会，接待近百位中外记者并获国家领导人参访。2024年至今，二期工程持续推进，六大主题与三大故事线持续更新。2025年6月3日，项目获奖消息获多家官方及媒体报道。本周，央视网完成项目专访，相关纪录片将播出。</p><figure class="doc-figure"><video controls playsinline preload="none" poster="assets/datalense/video-05.jpg" style="display:block;width:100%;height:auto;border-radius:12px" aria-label="北京城市图书馆信息管理系统成片视频"><source src="https://djw-media.surge.sh/datalense/video-05.mp4" type="video/mp4">你的浏览器不支持视频播放，<a href="https://djw-media.surge.sh/datalense/video-05.mp4">点击查看视频</a>。</video><figcaption class="fig-cap">Beijing Library Information Management System · 成片</figcaption></figure><div class="cert-top" style="margin:0 0 26px;padding-top:24px"><a class="delivery-report" href="assets/awards/a-design-datalense.pdf" target="_blank" rel="noopener">查看奖状 · A’ Design Award 铂金奖 ↗</a><span style="display:inline-block;width:26px"></span><a class="delivery-report" href="https://competition.adesignaward.com/ada-winner-designer.php?profile=357030" target="_blank" rel="noopener">A’ Design Award 官方获奖页 ↗</a></div><section class="related-projects" aria-label="更多项目"><h2>更多项目</h2><div class="related-grid"><a class="related-card" href="case-dakar.html"><img src="assets/previews/dakar-image2.jpg" alt="达喀尔青年奥运会" loading="lazy"><div><h3>达喀尔青年奥运会</h3><p>The Teranga Beat将塞内加尔鼓乐文化融入 AI 互动体验。</p></div></a><a class="related-card" href="case-yiwu.html"><img src="assets/yiwu/slide-01-card.jpg" alt="世界义乌 APP" loading="lazy"><div><h3>世界义乌 APP</h3><p>连接全球商贸的智能助手 · 独立负责界面与交互设计，20+ 智能体与生成式功能体验。</p></div></a><a class="related-card" href="case-fosun.html"><img src="assets/previews/fosun-slide-07-card.webp" alt="复星旅文AI G.O" loading="lazy"><div><h3>复星旅文AI G.O</h3><p>全场景 AI 度假智能体 · 统一对话式界面串联四个品牌，从体验策略到云栖大会发布。</p></div></a><a class="related-card" href="case-paris.html"><img src="assets/paris/04-episodes-card.jpg" alt="巴黎之旅 · 阿里云奥运 AI 创新" loading="lazy"><div><h3>巴黎之旅 · 阿里云奥运 AI 创新</h3><p>「巴黎之旅」六集奥运品牌系列片 · 把 AIGC 风格转绘、数字人与图生视频带上奥运舞台。</p></div></a></div></section><footer class="site-footer dakar-footer"><a href="index.html#awards">← 返回获奖项目</a><span>© 丁佳伟 2026</span></footer></main>
+<script src="dakar.js?v=20261102-qoder"></script>
+<div class="lightbox-overlay" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+<button class="lightbox-close" id="lightboxClose" aria-label="关闭图片">✕</button>
+<img id="lightboxImg" src="" alt="" />
+<div class="lightbox-hint">点击任意处或按 Esc 关闭</div>
+</div>
+<script>
+(function() {
+  var overlay = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  var closeBtn = document.getElementById('lightboxClose');
+  if (!overlay || !lbImg) return;
+  document.querySelectorAll('figure').forEach(function(fig) {
+    if (fig.querySelector('img')) fig.classList.add('has-zoom');
+  });
+  function openLightbox(src, alt) {
+    lbImg.src = src; lbImg.alt = alt || '';
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function(e) {
+    var img = e.target.closest && e.target.closest('figure img');
+    if (img) {
+      e.preventDefault();
+      var a = img.closest('a');
+      var src = (a && a.getAttribute('href')) || img.currentSrc || img.src;
+      openLightbox(src, img.alt);
+    }
+  });
+  overlay.addEventListener('click', function() { closeLightbox(); });
+  if (closeBtn) closeBtn.addEventListener('click', function(e) { e.stopPropagation(); closeLightbox(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>
