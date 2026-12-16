@@ -1,0 +1,52 @@
+/* Shared reading rhythm for portfolio detail pages. */
+:root {
+  --detail-chapter-size: 40px;
+  --detail-chapter-gap: 28px;
+  --detail-section-gap: 88px;
+  --detail-heading-gap: 20px;
+  --detail-copy-gap: 16px;
+  --detail-media-gap: 24px;
+}
+@media (max-width: 760px) {
+  :root {
+    --detail-chapter-size: 30px;
+    --detail-chapter-gap: 20px;
+    --detail-section-gap: 56px;
+    --detail-heading-gap: 16px;
+    --detail-media-gap: 20px;
+  }
+}
+main.dakar-content h2.chapter, main:not(.dakar-content) > section > h2 {
+  font-size: var(--detail-chapter-size);
+  font-weight: 600;
+  line-height: 1.22;
+  margin-block: var(--detail-section-gap) var(--detail-chapter-gap);
+}
+main.dakar-content > h3, main.dakar-content > section:not(.related-projects) > h3 {
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.4;
+  margin-block: 40px var(--detail-heading-gap);
+}
+main.dakar-content .body-copy, main:not(.dakar-content) > section > p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-block: var(--detail-copy-gap);
+}
+main.dakar-content > .doc-figure { margin-block: var(--detail-media-gap) 32px; }
+main.dakar-content figure :is(.fig-cap,figcaption), main:not(.dakar-content) figure figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-block: 10px 0;
+}
+main.dakar-content [role=tabpanel] { margin-block: 0; }
+main.dakar-content [role=tabpanel] > :last-child { margin-bottom: 0; }
+main.dakar-content :is(.paris-research,#treasure-cards) > h4 {
+  margin-block: 32px var(--detail-heading-gap);
+  font-size: 19px;
+  line-height: 1.45;
+}
+main.dakar-content .research-frame h5 { font-size: 18px; line-height: 1.45; margin: 0 0 12px; }
+main.dakar-content .research-frame p { margin: 0 0 var(--detail-media-gap); font-size: 16px; line-height: 1.75; }
+main.dakar-content .treasure-stage h4 { margin-bottom: 12px; line-height: 1.45; }
+main.dakar-content .treasure-stage p { margin-bottom: var(--detail-media-gap); }
+main:not(.dakar-content) > h1 { margin-bottom: var(--detail-chapter-gap); }

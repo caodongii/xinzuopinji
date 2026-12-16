@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>复星旅文 AI G.O · 全场景 AI 度假智能体 · 丁佳伟</title>
+<link rel="icon" type="image/png" href="assets/jw-favicon-20261027.png">
+<meta name="description" content="复星旅文 AI G.O 全场景 AI 度假智能体：四个品牌 AI 智能体与统一对话式界面系统的设计实践，从体验策略、用户洞察、IP 与界面设计到云栖大会发布与运营成果。" />
+
+<script defer src="case-nav.js?v=20261103-review"></script>
+
+
+
+<style>@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-2.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-3.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-4.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-5.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Mynerve';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(reference-assets/fonts/case-font-6.ttf) format('truetype');
+}
+
+/* ══════════════════════════════════════════════════════════
+   case-base.css — shared chrome for case-study subpages.
+   Pairs with dakar.css (content column, figures, grids, lightbox)
+   and case-nav.js?v=20261029-perf (injects site nav + footer). Keeps the same
+   visual language as case-dakar.html: Manrope, ink #1a1a1a,
+   rule #ececec, frame-bg #f6f5f3, centred reading column.
+   ══════════════════════════════════════════════════════════ */
+:root {
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-faint: #888;
+  --accent: #1a1a1a;
+  --rule: #ececec;
+  --frame-bg: #f6f5f3;
+  --max: 720px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: #fbfbfa;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+/* .wrap: the shared nav makes <body> a flex column; a definite width +
+   min-width:0 keep the centred reading column pinned to --max. */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; width: 100%; min-width: 0; }
+
+/* ── Side table of contents — pinned toward the window's LEFT edge. ── */
+.toc {
+  display: none;
+  position: fixed;
+  top: 140px;
+  left: clamp(24px, 4vw, 72px);
+  width: 150px;
+  z-index: 20;
+}
+.toc-label {
+  font-size: 11px; font-weight: 400; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px;
+}
+.toc a {
+  display: block;
+  font-size: 13px; color: var(--ink-faint); text-decoration: none;
+  padding: 5px 0 5px 14px;
+  border-left: 2px solid var(--rule);
+  transition: color 0.15s, border-color 0.15s;
+}
+.toc a:hover { color: var(--ink); border-left-color: var(--ink); }
+.toc a.active { color: var(--ink); border-left-color: var(--ink); font-weight: 600; }
+.toc { opacity: 0; transform: translateX(-8px); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+.toc.revealed { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ── Header block ── */
+.eyebrow {
+  font-size: 12px; font-weight: 400; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 20px;
+}
+h1 {
+  font-size: 40px; line-height: 1.25; font-weight: 600;
+  letter-spacing: -0.01em; margin-bottom: 36px;
+}
+.meta {
+  display: flex; flex-wrap: wrap; gap: 8px 48px;
+  padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin-bottom: 28px;
+}
+.meta div { font-size: 15px; }
+.meta dt { color: var(--ink-faint); font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
+.meta dd { color: var(--ink); font-weight: 400; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 56px; }
+.jump a { font-size: 13px; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; }
+.jump a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Hero image (full-bleed within column) ── */
+.hero { width: 100%; border-radius: 12px; display: block; margin-bottom: 72px; }
+
+/* ── Sections ── */
+section { margin-bottom: 96px; }
+.lead { font-size: 18px; font-weight: 500; color: var(--ink); line-height: 1.65; margin-bottom: 14px; }
+
+/* ── Closing two-col box ── */
+.closing-box {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  background: var(--frame-bg); border-radius: 16px; padding: 36px;
+}
+.closing-box h3 { margin-top: 0; }
+@media (max-width: 640px) { .closing-box { grid-template-columns: 1fr; } }
+
+/* ── Scroll-triggered reveal (same logic as index.html / case-dakar) ── */
+[data-reveal] { opacity: 1; transform: none; }
+[data-reveal].await-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].await-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media (min-width: 1100px) {
+  .toc { display: block; }
+  .jump { display: none; }
+}
+@media (max-width: 768px) {
+  h1 { font-size: 30px; }
+  .lead { font-size: 16px; }
+  section { margin-bottom: 64px; }
+}
+
+.dakar-content{--max:800px}.dakar-content header{padding-top:56px}.dakar-content h1{font-size:clamp(30px,4vw,40px)}.dakar-content .chapter{margin:100px 0 36px;font-size:30px;scroll-margin-top:100px}.dakar-content h3{font-size:19px;line-height:1.6;margin:42px 0 20px;font-weight:600;overflow-wrap:anywhere}.dakar-content .body-copy{font-size:16px;line-height:1.95;margin:24px 0;color:#555}.doc-figure{margin:24px 0 36px}.doc-figure a{display:block}.doc-figure img{display:block;width:100%;height:auto;border-radius:12px}.doc-figure.portrait{max-width:420px;margin-inline:auto}.doc-figure a:focus-visible{outline:2px solid #222;outline-offset:5px;border-radius:12px}.missing-media{padding:14px 16px;background:#f0efeb;border-radius:10px;color:#777;font-size:12px;overflow-wrap:anywhere;margin:12px 0}.missing-media span{display:block;font-size:13px;color:#555;margin-bottom:4px}.dakar-footer{display:flex;justify-content:space-between;gap:20px;padding:64px 0;font-size:13px;color:#888}.dakar-footer a{color:#333;text-decoration:none}.dakar-footer a:hover{color:#888}.title-block .hero-title{font-size:clamp(35px,5vw,64px)}.toc{z-index:20}.dakar-content [data-reveal]{opacity:1;transform:none}.dakar-content [data-reveal].await-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.dakar-content [data-reveal].is-visible{opacity:1;transform:none}@media(max-width:768px){.dakar-content .chapter{margin-top:64px;font-size:26px}.dakar-content .body-copy{font-size:15px}.dakar-content h3{font-size:18px}.dakar-content .doc-figure{margin-block:18px 28px}.dakar-footer{flex-direction:column}.board .photo{max-width:130px}.hero-sub{max-width:230px;margin:auto}}@media(prefers-reduced-motion:reduce){.dakar-content [data-reveal].await-reveal{opacity:1;transform:none;transition:none}}
+
+.delivery-film video{display:block;width:100%;height:auto;max-height:75svh;object-fit:contain;border-radius:12px;background:#111}.delivery-showcase figcaption{font-size:13px;line-height:1.6;color:#888;margin-top:12px;text-align:center}.delivery-report{display:inline-block;color:#333;font-size:14px;text-decoration:none;border-bottom:1px solid #bbb;padding-bottom:4px}.delivery-report:hover{color:#888}.delivery-report:focus-visible{outline:2px solid #222;outline-offset:5px}
+
+.fig-cap{font-size:13px;line-height:1.6;color:#888;margin-top:10px;text-align:center}.fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0 40px;align-items:start}.fig-grid .doc-figure{margin:0}.fig-grid.sq,.fig-grid.ph{grid-template-columns:repeat(4,1fr);gap:14px}.fig-grid.sq .fig-cap,.fig-grid.ph .fig-cap{font-size:12px;margin-top:8px}.fig-grid.flow{grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 36px}.fig-grid.flow .doc-figure img{border-radius:8px}.fig-grid.ph{gap:8px;margin:16px 0 32px}.fig-grid.ph .doc-figure img{border-radius:8px}.fig-grid.ph .fig-cap{margin-top:6px}@media(max-width:768px){.fig-grid{grid-template-columns:1fr;gap:16px;margin:20px 0 30px}.fig-grid.sq,.fig-grid.ph{grid-template-columns:repeat(2,1fr)}.fig-grid.flow{grid-template-columns:repeat(2,1fr);gap:8px}}
+.fig-grid.five{grid-template-columns:repeat(5,1fr);gap:12px;margin:24px 0 36px;align-items:start}.fig-grid.five .cell h3{margin:0 0 10px;font-size:14px;line-height:1.4;text-align:center;font-weight:600}.fig-grid.five .doc-figure{margin:0}.fig-grid.five .fig-cap{font-size:12px;margin-top:6px}@media(max-width:768px){.fig-grid.five{grid-template-columns:repeat(3,1fr);gap:10px}}figure img{cursor:zoom-in;transition:filter .2s ease}figure.has-zoom{position:relative}figure.has-zoom:hover img{filter:brightness(.95)}figure.has-zoom::after{content:"\2922";position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:8px;background:rgba(26,26,26,.6);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s ease;pointer-events:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:3}figure.has-zoom:hover::after{opacity:1}.lightbox-overlay{position:fixed;inset:0;z-index:100001;background:rgba(18,16,15,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:44px;opacity:0;pointer-events:none;transition:opacity .28s ease}.lightbox-overlay.open{opacity:1;pointer-events:auto}.lightbox-overlay img{max-width:94vw;max-height:90vh;width:auto;height:auto;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.55);transform:scale(.97);transition:transform .28s cubic-bezier(.16,1,.3,1)}.lightbox-overlay.open img{transform:scale(1)}.lightbox-close{position:fixed;top:20px;right:24px;width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .15s ease}.lightbox-close:hover{background:rgba(255,255,255,.3)}.lightbox-hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.62);font-size:12px;letter-spacing:.02em;pointer-events:none}@media(max-width:768px){figure.has-zoom::after{display:none}.lightbox-overlay{padding:16px}.lightbox-hint{display:none}}
+@media (hover:hover) and (pointer:fine) {
+  html, body, body * { cursor: url('assets/cursor.svg') 9 9, auto !important; }
+  input, textarea, [contenteditable='true'] { cursor: text !important; }
+}
+
+@media (hover:hover) and (pointer:fine) {
+  :is(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, [data-zoom], figure.has-zoom),
+  :is(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, [data-zoom], figure.has-zoom) * {
+    cursor: pointer !important;
+  }
+}
+</style>
+<style>/* ══ Pinboard intro — full-viewport board with diagonal edge polaroids that
+     scales + fades on scroll to hand off to the case study below. Grey (#6b6b6b)
+     is used ONLY on the hand-drawn sketch / underline / cue — never body text.
+     No tape. Landscape (4:3) polaroids for this dashboard project. ══ */
+  .hero-pin{position:relative;height:200vh;}
+  .hero-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .board{position:relative;width:100%;height:100svh;}
+  .top-eyebrow{position:absolute;top:70px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);z-index:5;white-space:nowrap;}
+  .piece{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));opacity:0;animation:floatin .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s);}
+  @keyframes floatin{from{opacity:0;transform:translate(-50%,calc(-50% + 24px)) rotate(var(--r,0deg)) scale(.95);}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1);}}
+  .pol{transform:translateY(-50%) rotate(var(--r,0deg));animation-name:polfloat;}
+  @keyframes polfloat{from{opacity:0;transform:translateY(calc(-50% + 22px)) rotate(var(--r,0deg));}to{opacity:1;transform:translateY(-50%) rotate(var(--r,0deg));}}
+  .polaroid{background:#fff;padding:9px 9px 6px;border-radius:2px;box-shadow:0 3px 9px rgba(0,0,0,0.08);}
+  .polaroid .cap{font-family:'Mynerve',cursive;font-size:14.5px;color:var(--ink-soft);text-align:center;margin-top:7px;line-height:1.1;}
+  .polaroid.photo{width:240px;}
+  .polaroid.photo img,.polaroid.photo video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee;border-radius:2px;}
+  .title-block{text-align:center;width:min(680px,92%);}
+  .cs-sketch{display:block;width:180px;height:auto;margin:0 auto 8px;overflow:visible;}
+  .cs-sketch path,.cs-sketch circle{stroke:#6b6b6b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1s ease forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .hero-title{font-size:62px;font-weight:800;letter-spacing:-.02em;line-height:.94;}
+  .uline{display:block;height:14px;width:300px;margin:6px auto 16px;}
+  .uline path{stroke:#6b6b6b;stroke-width:5;fill:none;stroke-linecap:round;}
+  .hero-sub{font-size:19px;color:var(--ink-soft);max-width:460px;margin:0 auto;line-height:1.5;}
+  .scroll-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);text-align:center;color:#6b6b6b;z-index:6;}
+  .scroll-cue .lbl{font-family:'Mynerve',cursive;font-size:18px;margin-bottom:2px;}
+  .scroll-cue svg{width:22px;height:22px;animation:bob 1.6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+  .toc{opacity:0;transform:translateX(-8px);pointer-events:none;transition:opacity .35s ease,transform .35s ease;}
+  .toc.revealed{opacity:1;transform:none;pointer-events:auto;}
+  @media (max-width:820px){
+    .hero-title{font-size:42px;} .polaroid.photo{width:170px;}
+    .polaroid:not(.m-keep){display:none;}
+    .p-left{left:-40px !important;top:20% !important;} .p-right{right:-40px !important;left:auto !important;top:80% !important;}
+    .uline{width:220px;} .hero-sub{font-size:15px;max-width:270px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-pin{height:auto;} .hero-sticky{position:relative;height:100svh;}
+    .board{transform:none !important;opacity:1 !important;} .piece{opacity:1;animation:none;}
+    .cs-sketch path,.cs-sketch circle{stroke-dashoffset:0;animation:none;} .scroll-cue svg{animation:none;}
+  }
+</style>
+<script defer src="navigation-start.js?v=20261030-cache"></script><style id="project-icon-style">.project-story-icon{display:block;width:100px;height:119px;margin:0 auto 20px;fill:none;stroke:#6b6b6b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.project-story-icon path{stroke-dasharray:1;stroke-dashoffset:1;animation:project-icon-draw 1s ease-out forwards;animation-delay:var(--draw-delay,0s)}@keyframes project-icon-draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.project-story-icon path{animation:none;stroke-dashoffset:0}}</style><script defer src="site-cache.js?v=20261103-review"></script>
+<link rel="stylesheet" href="related-projects.css?v=20261105"><link rel="stylesheet" href="detail-spacing.css">
+</head>
+<body>
+<nav class="toc" aria-label="项目目录">
+  <div class="toc-label">项目目录</div>
+  <a href="#overview">项目概述</a>
+  <a href="#strategy">体验策略</a>
+  <a href="#insight">用户洞察与核心流程</a>
+  <a href="#ip">IP 形象设计</a>
+  <a href="#ux">入口与链路优化</a>
+  <a href="#modules">四大品牌产品模块</a>
+  <a href="#launch">发布与全栈 AI 合作</a>
+  <a href="#results">项目成果</a>
+</nav>
+<div class="hero-pin" id="heroPin"><div class="hero-sticky"><div class="board" id="board"><div class="top-eyebrow">项目经历 · 2026</div><div class="piece pol polaroid photo p-left m-keep" style="left:-60px;top:12%;--r:-7deg;--d:.05s"><img src="assets/previews/fosun-slide-01.webp" alt="复星旅文 AI G.O 案例封面" decoding="async"><div class="cap">项目封面</div></div><div class="piece pol polaroid photo p-left" style="left:-56px;top:38%;--r:5deg;--d:.12s"><img src="assets/previews/fosun-slide-04.webp" alt="用户画像与需求洞察" decoding="async"><div class="cap">用户画像</div></div><div class="piece pol polaroid photo p-left" style="left:-64px;top:64%;--r:-5deg;--d:.18s"><img src="assets/previews/fosun-slide-07.webp" alt="四个品牌 AI 智能体 IP 形象" decoding="async"><div class="cap">IP 形象</div></div><div class="piece pol polaroid photo p-left" style="left:-56px;top:90%;--r:6deg;--d:.24s"><img src="assets/previews/fosun-slide-18.webp" alt="数字人角色方案比选" decoding="async"><div class="cap">数字人比选</div></div><div class="piece pol polaroid photo p-right m-keep" style="right:-60px;top:14%;--r:7deg;--d:.1s"><img src="assets/previews/fosun-slide-02.webp" alt="品牌 AI 智能体体验策略" decoding="async"><div class="cap">体验策略</div></div><div class="piece pol polaroid photo p-right" style="right:-56px;top:40%;--r:-6deg;--d:.16s"><img src="assets/previews/fosun-slide-06.webp" alt="设计风格与 IP 调研拼贴" decoding="async"><div class="cap">风格调研</div></div><div class="piece pol polaroid photo p-right" style="right:-64px;top:66%;--r:5deg;--d:.22s"><img src="assets/previews/fosun-slide-13.webp" alt="四大品牌产品模块界面" decoding="async"><div class="cap">产品模块</div></div><div class="piece pol polaroid photo p-right" style="right:-56px;top:92%;--r:-8deg;--d:.28s"><img src="assets/previews/fosun-slide-20.webp" alt="复星旅文项目成果展示" decoding="async"><div class="cap">项目成果</div></div><div class="piece title-block" style="left:50%;top:48%;--d:0s"><svg class="project-story-icon" viewBox="0 0 120 143" width="100" height="119" aria-hidden="true"><path pathLength="1" style="--draw-delay:0.00s" d="M29 48 Q22 48 22 57 L22 108 Q22 116 30 116 L89 116 Q97 116 97 108 L97 57 Q97 48 88 48 Z"/><path pathLength="1" style="--draw-delay:0.18s" d="M46 48 L46 37 Q46 32 51 32 L69 32 Q74 32 74 37 L74 48 M34 116 L34 123 M85 116 L85 123"/><path pathLength="1" style="--draw-delay:0.36s" d="M40 73 Q44 67 48 73 M70 73 Q74 67 78 73 M49 86 Q60 99 72 86"/><path pathLength="1" style="--draw-delay:0.54s" d="M86 17 L86 27 M81 22 L91 22 M32 17 Q21 15 14 23 Q27 22 32 29 Q35 18 46 16 Q39 12 32 17 M32 22 L30 39"/></svg><div class="hero-title">复星旅文<br>度假智能体</div><svg class="uline" viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M5 9 C70 3,130 13,175 7 S260 3,295 8"/></svg><div class="hero-sub">复星旅文 · 全场景 AI 度假智能体<br>四个品牌智能体与统一体验</div></div><div class="scroll-cue"><div class="lbl">探索项目</div><span>↓</span></div></div></div></div>
+<main class="wrap dakar-content">
+  <header id="overview">
+    <div class="eyebrow">AI 智能体 × 度假全链路</div>
+    <h1>复星旅文AI G.O<br>全场景 AI 度假智能体</h1>
+    <dl class="meta">
+      <div><dt>项目</dt><dd>复星旅文AI G.O · 覆盖游前-游中-游后的全场景 AI 度假智能体</dd></div>
+      <div><dt>发布</dt><dd>2025 云栖大会 · 全球首个全场景 AI 度假智能体</dd></div>
+    </dl>
+    <nav class="jump">
+      <a href="#strategy">体验策略</a><a href="#insight">用户洞察</a><a href="#ip">IP 形象</a><a href="#ux">链路优化</a><a href="#modules">产品模块</a><a href="#launch">发布合作</a><a href="#results">成果</a>
+    </nav>
+  </header>
+
+  <p class="body-copy" data-reveal>复星旅游文化集团（简称「复星旅文」）是全球领先的综合性旅游休闲度假集团之一。AI G.O 是复星旅文基于阿里通义千问大模型与瓴羊 AgentOne 平台构建的全场景 AI 度假智能体，旨在为其客户提供覆盖「游前-游中-游后」全链路、全场景、全天候的个性化服务，重塑其客户度假体验，提升目的地运营效能。AI G.O 不仅将大幅提升其客户度假体验与企业运营效能，更是复星旅文从客服端整合内部生态的关键枢纽。</p>
+  <p class="body-copy" data-reveal>案例沉淀围绕「塑造不同品牌 AI 智能体、赋能全链路体验」展开：通过顶层设计策略与系统化执行定义，团队打造了四个有生命的品牌 AI 智能体和一套智能、统一适配的对话式界面系统，并依次呈现体验策略、用户洞察、IP 与界面设计、四大品牌产品模块、发布与合作、运营成果的完整过程。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-01.jpg" target="_blank" rel="noopener" aria-label="放大查看：案例封面与项目概述"><img src="assets/fosun/slide-01.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="复星旅文AI G.O 案例封面 项目概述与亚特O2O 太仓阿尔卑斯 MyClubMed 品牌矩阵"></a><figcaption class="fig-cap">案例封面 · 项目概述与品牌矩阵（亚特 O2O / 太仓阿尔卑斯 / MyClubMed）</figcaption></figure>
+
+  <h2 id="strategy" class="chapter" data-reveal>体验策略：四个品牌 AI 智能体</h2>
+  <p class="body-copy" data-reveal>通过顶层设计策略与系统化执行定义，团队成功打造了四个有生命的品牌 AI 智能体和一套智能、统一适配的对话式界面系统；将复星旅文四个数字人深度融入 AI 对话服务，打造了一个有温度、有记忆、全旅程陪伴的智能品牌化身。这不仅统一了体验，更是一次重大的品牌数字化升级。</p>
+  <p class="body-copy" data-reveal>案例沉淀并列给出三类诉求。体验诉求：打破割裂，打造无处不在、千人千面、有温度的智能服务体验。视觉诉求：打造一套兼具高度统一性与灵活个性、极致品质感与生动亲和力的综合视觉系统，通过建立严谨的色彩、字体、空间与动效设计规范，确保四个小程序的插件体验散发出统一且可信赖的品牌品质感。交互诉求：构建一个以对话流为中心、智能引导、且情感化的交互框架，通过结构化问答、智能推荐和预测用户意图，降低用户决策成本。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-02.jpg" target="_blank" rel="noopener" aria-label="放大查看：体验策略总览"><img src="assets/fosun/slide-02.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="塑造不同品牌AI智能体赋能全链路体验 体验 视觉 交互三类诉求总览"></a><figcaption class="fig-cap">体验策略总览 · 体验 / 视觉 / 交互三类诉求</figcaption></figure>
+
+  <h2 id="insight" class="chapter" data-reveal>用户洞察与核心流程</h2>
+  <p class="body-copy" data-reveal>用户目标被归纳为「找、选、用、管」四个阶段：快速发现与定位（常见问题推荐、行程规划、活动推荐）、辅助决策与推荐（选择天数 / 人数 / 游玩目的、选择游玩项目）、便捷操作与交付（预约活动及酒店房间、生成游玩地图和日历）、后续管理与确认（订单查询与管理、行程变更与取消）。每个阶段都从交互侧与视觉侧给出设计动作，例如优化功能入口、简化筛选流程、简化游玩日历生成前的点选步骤、取消策略透明化与订单状态变更主动通知等。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-03.jpg" target="_blank" rel="noopener" aria-label="放大查看：用户目标分析"><img src="assets/fosun/slide-03.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="用户目标分析 找选用管四大目标与交互侧视觉侧设计动作"></a><figcaption class="fig-cap">用户目标分析 · 找 / 选 / 用 / 管四大目标与交互、视觉设计动作</figcaption></figure>
+  <p class="body-copy" data-reveal>用户画像选取了两类代表：张仙森（男，35 岁，快销公司项目经理），逻辑清晰、注重效率，痛点是决策疲劳、信息过载与预算控制，希望 AI 是高效助手；林薇（女，32 岁，美食生活博主），热爱探索新鲜事物，痛点是体验同质化与规划耗时，希望 AI 能帮她把灵感整合成现实、成为本地探险伙伴。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-04.jpg" target="_blank" rel="noopener" aria-label="放大查看：用户画像"><img src="assets/fosun/slide-04.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="用户画像 张仙森与林薇两张人物卡片 含简介痛点与动机"></a><figcaption class="fig-cap">用户画像 · 张仙森（高效规划型）与林薇（探索灵感型）</figcaption></figure>
+  <p class="body-copy" data-reveal>客户关系拆解将 AI 定位为「主动的体验策划者」，围绕角色、互动、价值三条线索展开：互动指向有温度的对话与陪伴，价值指向共创个性化的旅程记忆。核心流程被拆为需求发起、智能交互、服务交付、体验升华四段：用户在四大小程序任一入口向 AI 智能体发起服务请求，AI G.O 通过自然语言处理理解用户意图，识别咨询、查询、预订还是投诉，再以多轮对话明确需求细节；随后将后台系统的能力转化为用户可理解的结果进行交付，生成个性化产品推荐卡片、行程规划、地图与游玩日历；服务闭环后通过游后邀请评价、积分与优惠券等方式延伸价值、提升会员忠诚度。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-05.jpg" target="_blank" rel="noopener" aria-label="放大查看：客户关系拆解与核心流程"><img src="assets/fosun/slide-05.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="客户关系拆解定位核心流程 角色互动价值三角与需求发起到体验升华四段流程"></a><figcaption class="fig-cap">客户关系拆解 · 需求发起 → 智能交互 → 服务交付 → 体验升华</figcaption></figure>
+
+  <h2 id="ip" class="chapter" data-reveal>IP 形象：从功能工具到情感伙伴</h2>
+  <p class="body-copy" data-reveal>设计调研沿三条线展开：设计风格调研梳理对话式 AI 产品的界面气质与信息层级；游玩地图调研收集各目的地的手绘地图与攻略版式；IP 设计调研对标各类吉祥物与品牌 IP 的角色设定，为后续角色设计提供依据。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-06.jpg" target="_blank" rel="noopener" aria-label="放大查看：三大调研"><img src="assets/fosun/slide-06.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="设计风格调研 游玩地图调研 IP设计调研三组参考拼贴"></a><figcaption class="fig-cap">三大调研 · 设计风格 / 游玩地图 / IP 设计</figcaption></figure>
+  <p class="body-copy" data-reveal>本次为亚特兰蒂斯、太仓阿尔卑斯国际度假区、南京仙林度假区、复游会分别设计的 IP 形象「星娜」「坡坡」「林林」以及「Yoyo」，其核心战略在于将小程序从冰冷的工具，升级为有温度、有性格、懂业务的智能旅行伙伴。通过在入口页、欢迎页及对话页植入具有丰富动态效果（微笑、招手、讲解）的 IP 形象，彻底重塑了用户与品牌的第一次数字接触，为整个用户体验定下了情感化的基调。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-07.jpg" target="_blank" rel="noopener" aria-label="放大查看：IP 形象的战略设计价值"><img src="assets/fosun/slide-07.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="IP形象的战略设计价值 星娜坡坡林林Yoyo四个角色与各自对话入口界面"></a><figcaption class="fig-cap">IP 形象的战略设计价值 · 星娜 / 坡坡 / 林林 / Yoyo 与各自对话入口</figcaption></figure>
+  <p class="body-copy" data-reveal>角色与页面风格都经历了多轮方案比选：数字人过程稿保留了 15 个角色方案与最终定稿版；配色风格过程稿在重新梳理需求（了解需求、会议沟通、信息梳理）之后，对四版页面风格逐一评判——方案 1 至 3 分别因背景层次感弱、色彩协调性不足、功能按钮区度较弱、配色偏淡缺少度假场景的明亮活泼等原因被否，最终定版方案 4：暖色调为主契合度假场景的轻松氛围，数字人形象及活泼又有休闲科技感，视觉层级清晰、背景柔和并突出中间主视觉。</p>
+  <div class="fig-grid">
+    <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-18.jpg" target="_blank" rel="noopener" aria-label="放大查看：数字人过程稿"><img src="assets/fosun/slide-18.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="数字人过程稿 定稿版数字人与方案1至方案15角色比选"></a><figcaption class="fig-cap">数字人过程稿 · 15 个角色方案与定稿版</figcaption></figure>
+    <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-19.jpg" target="_blank" rel="noopener" aria-label="放大查看：配色风格过程稿"><img src="assets/fosun/slide-19.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="配色风格过程稿 四版页面风格比选与定版方案数字人收起展开入口模块"></a><figcaption class="fig-cap">配色风格过程稿 · 四版页面风格比选，方案 4 定版</figcaption></figure>
+  </div>
+
+  <h2 id="ux" class="chapter" data-reveal>入口与欢迎页链路优化</h2>
+  <p class="body-copy" data-reveal>入口页的核心难点是：如何在不颠覆原有框架的前提下，为用户创造一个「有温度、懂我、主动服务」的智能入口？案例沉淀给出两个难点：其一，功能平铺、缺乏焦点——众多入口和信息同等重要，导致用户进入后增加了认知负荷，用户寻找成本高；其二，体验冰冷、缺乏情感连接——作为一个度假娱乐品牌，原有界面未能传递出亚特兰蒂斯应有的奇妙、欢乐与期待感。设计将「功能罗列式」入口改为「智能服务型」：一方面做信息架构与整合，将用户最高频的「服务类」需求（订单、权益、规划、预约）整合为卡片区域，并与核心入口「开始咨询」强绑定；另一方面做情感化升级，用户进入后不再是面对一整个「商场导览图」，而是有一位「热情导购员」（星娜）直接提供最可能需要的服务选项，决策路径极短、效率大幅提升。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-08.jpg" target="_blank" rel="noopener" aria-label="放大查看：入口页问题分析与优化对比"><img src="assets/fosun/slide-08.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="入口页问题分析 优化前与优化后界面对比 信息架构与整合及情感化升级说明"></a><figcaption class="fig-cap">入口页问题分析与优化对比 · 功能罗列式 → 智能服务型</figcaption></figure>
+  <p class="body-copy" data-reveal>欢迎页链路用 KANO 模型分析用户需求层级：准确稳定地响应需求、核心问题识别、指引清晰是必备需求；快捷功能入口、提问引导示例、个性化与准确性推荐是期望需求；精美 IP 形象引入、情感化交互、沉浸式文案是魅力需求。据此页面被拆为四个区：品牌标识区确立专业可信赖的基调；IP 问候与身份确立区以「星娜——亚特兰蒂斯」的格式将 IP 人格与品牌强绑定，建立情感；提问引导区采用标签轮播呈现具体示例，结构清晰、口语化、业务涵盖全面，启发用户并提供灵感；功能快捷区点击直接跳转到对应的功能页面，满足不同用户偏好。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-09.jpg" target="_blank" rel="noopener" aria-label="放大查看：欢迎页链路优化"><img src="assets/fosun/slide-09.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="欢迎页链路优化 KANO模型需求层级与品牌标识区 IP问候区 提问引导区 功能快捷区四区结构"></a><figcaption class="fig-cap">欢迎页链路优化 · KANO 需求层级与四区页面结构</figcaption></figure>
+
+  <h2 id="modules" class="chapter" data-reveal>四大品牌产品模块</h2>
+  <p class="body-copy" data-reveal>AI G.O 最终落地在四个品牌的小程序中，案例沉淀逐一给出产品模块界面。其中亚特兰蒂斯模块展示了订单查询与免费取消确认、产品搜索与推荐、积分查询、行程规划生成等完整对话流程：用户以自然语言提问，智能体返回订单卡片、产品列表、积分余额与按天编排的行程地图，并在预定成功后主动提示免费取消与退房规则。</p>
+  <div class="fig-grid">
+    <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-10.jpg" target="_blank" rel="noopener" aria-label="放大查看：亚特兰蒂斯产品模块"><img src="assets/fosun/slide-10.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="亚特兰蒂斯产品模块 订单查询 产品搜索 积分查询 行程规划多屏对话界面"></a><figcaption class="fig-cap">亚特兰蒂斯产品模块 · 对话与服务界面</figcaption></figure>
+    <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-11.jpg" target="_blank" rel="noopener" aria-label="放大查看：仙林产品模块"><img src="assets/fosun/slide-11.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="仙林产品模块 对话式界面与服务卡片"></a><figcaption class="fig-cap">仙林产品模块 · 对话式界面</figcaption></figure>
+    <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-12.jpg" target="_blank" rel="noopener" aria-label="放大查看：复游会产品模块"><img src="assets/fosun/slide-12.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="复游会产品模块 对话式界面与服务卡片"></a><figcaption class="fig-cap">复游会产品模块 · 对话式界面</figcaption></figure>
+    <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-13.jpg" target="_blank" rel="noopener" aria-label="放大查看：太仓阿尔卑斯产品模块"><img src="assets/fosun/slide-13.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="太仓阿尔卑斯产品模块 对话式界面与服务卡片"></a><figcaption class="fig-cap">太仓阿尔卑斯产品模块 · 对话式界面</figcaption></figure>
+  </div>
+
+  <h2 id="launch" class="chapter" data-reveal>云栖大会发布与全栈 AI 合作</h2>
+  <p class="body-copy" data-reveal>2025 云栖大会上，复星旅文携手阿里旗下瓴羊共同参展（1 号馆），并正式发布全球首个全场景 AI 度假智能体——AI G.O。发布内容围绕三点：一是全场景覆盖，7x24 小时提供行程规划、客房预订、村内导览、活动推荐等服务，响应速度低于 1.5 秒；二是个性化服务，基于客户偏好智能生成行程日历，主动提醒演出或活动，实现「千人千面」的精准推荐；三是运营效能提升，深度打通线上线下体系，自动处理客户诉求（如报修、失物寻找等），减少人工重复性工作。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-14.jpg" target="_blank" rel="noopener" aria-label="放大查看：云栖大会上的发布内容"><img src="assets/fosun/slide-14.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="云栖大会上的发布内容 展台照片 发布海报与主论坛演讲照片 全场景覆盖个性化服务运营效能提升"></a><figcaption class="fig-cap">2025 云栖大会 · 复星旅文携手瓴羊发布全球首个全场景 AI 度假智能体 AI G.O</figcaption></figure>
+  <p class="body-copy" data-reveal>复星旅文与阿里云达成全栈 AI 合作：双方将基于通义千问 3 系列模型共同开发智能体「AI G.O」，推动文旅产业智能升级，复星旅文首席执行官鲍将军与阿里云智能集团公共云事业部副总裁、上海大区总经理解航代表双方签约。复星旅文有着丰富的全球家庭度假用户洞察，携手阿里云凭借其在 AI、大数据和云计算的优势，加速转化洞察与技术能力，朝「AI 文旅第一品牌」迈进；阿里云在大模型与 AI 应用领域有深厚技术积累及开放生态，双方将探索 AI 在多元场景融合应用，助力复星旅文智慧化、差异化发展。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-15.jpg" target="_blank" rel="noopener" aria-label="放大查看：复星旅文与阿里云全栈 AI 合作签约"><img src="assets/fosun/slide-15.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="复星旅文与阿里云达成全栈AI合作 AI全栈和全场景合作签约仪式照片与双方表述"></a><figcaption class="fig-cap">复星旅文 × 阿里云 · AI 全栈和全场景合作签约</figcaption></figure>
+  <p class="body-copy" data-reveal>复游会数字人的更新延续了 AIG.O（Gentle Organizers）文化：G.O 是 Club Med 地中海俱乐部独有的文化符号，它不仅是一种岗位设置，更是一种文化和生活方式，诠释着品牌「善良、慷慨、热情、多元文化、专业」的核心价值观。更新方向对比了小熊猫与虚拟人等角色路线：小熊猫可爱呆萌、自带「微笑脸」，象征幸福与好运，易被全年龄段接受；虚拟人则延续「GO」文化、保持一致性，以笑脸凸显亲和力、运动感与科技感。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-16.jpg" target="_blank" rel="noopener" aria-label="放大查看：复游会数字人更新"><img src="assets/fosun/slide-16.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="复游会数字人更新 小熊猫与虚拟人角色方向对比与AIG.O文化说明"></a><figcaption class="fig-cap">复游会数字人更新 · AIG.O 文化与角色方向对比</figcaption></figure>
+
+  <h2 id="results" class="chapter" data-reveal>项目成果</h2>
+  <p class="body-copy" data-reveal>案例沉淀给出上线后的经营数据（页内注记标明统计口径）：三亚·亚特兰蒂斯总营业额同比增长 12%；三亚·亚特兰蒂斯 O2O 小程序二销产品平均推荐率 32.8%（注：数据时间为 2025 年 10 月 1-8 日环比 2025 年 9 月 1-8 日）。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-20.jpg" target="_blank" rel="noopener" aria-label="放大查看：营业额与推荐率成果页"><img src="assets/fosun/slide-20.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="三亚亚特兰蒂斯总营业额同比增长12% O2O小程序二销产品平均推荐率32.8% 水下美人鱼表演画面"></a><figcaption class="fig-cap">成果一 · 总营业额同比增长 12% / O2O 二销产品平均推荐率 32.8%</figcaption></figure>
+  <p class="body-copy" data-reveal>在智能体使用层面：AIGO 用户数 479、平均渗透率 8%、客户问题咨询量 1097、AI 自闭环率 68%（注：数据时间为 2025 年 10 月 1-8 日）。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-21.jpg" target="_blank" rel="noopener" aria-label="放大查看：智能体使用数据成果页"><img src="assets/fosun/slide-21.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="AIGO用户数479 平均渗透率8% 客户问题咨询量1097 AI自闭环率68% 家庭夜营画面与欢迎页界面"></a><figcaption class="fig-cap">成果二 · AIGO 用户 479 / 渗透率 8% / 咨询量 1097 / AI 自闭环率 68%</figcaption></figure>
+  <p class="body-copy" data-reveal>在线下链路层面：三亚·亚特兰蒂斯 O2O 小程序直渠订单转化率为 0.65%，三亚·亚特兰蒂斯转化率环比增长 10.2%（注：数据时间为 2025 年 10 月 1-8 日环比 2025 年 9 月 1-8 日）。</p>
+  <figure class="doc-figure landscape" data-reveal><a href="assets/fosun/slide-22.jpg" target="_blank" rel="noopener" aria-label="放大查看：线下转化成果页"><img src="assets/fosun/slide-22.jpg" width="1600" height="898" loading="lazy" decoding="async" alt="三亚亚特兰蒂斯O2O小程序直渠订单转化率0.65% 转化率环比增长10.2% 阿尔卑斯田园艺术节夜场画面"></a><figcaption class="fig-cap">成果三 · O2O 直渠订单转化率 0.65%、环比增长 10.2%</figcaption></figure>
+
+
+
+  <section class="related-projects" aria-label="更多项目"><h2>更多项目</h2><div class="related-grid"><a class="related-card" href="case-dakar.html"><img src="assets/previews/dakar-image2.jpg" alt="达喀尔青年奥运会" loading="lazy"><div><h3>达喀尔青年奥运会</h3><p>The Teranga Beat将塞内加尔鼓乐文化融入 AI 互动体验。</p></div></a><a class="related-card" href="case-yiwu.html"><img src="assets/yiwu/slide-01-card.jpg" alt="世界义乌 APP" loading="lazy"><div><h3>世界义乌 APP</h3><p>连接全球商贸的智能助手 · 独立负责界面与交互设计，20+ 智能体与生成式功能体验。</p></div></a><a class="related-card" href="case-paris.html"><img src="assets/paris/04-episodes-card.jpg" alt="巴黎之旅 · 阿里云奥运 AI 创新" loading="lazy"><div><h3>巴黎之旅 · 阿里云奥运 AI 创新</h3><p>「巴黎之旅」六集奥运品牌系列片 · 把 AIGC 风格转绘、数字人与图生视频带上奥运舞台。</p></div></a><a class="related-card" href="case-milan.html"><img src="assets/previews/milan-slide-02.webp" alt="米兰冬奥会 · 冬奥 AI 内容生成" loading="lazy"><div><h3>米兰冬奥会 · 冬奥 AI 内容生成</h3><p>冬奥 AI 宣传片 · Wan AI 生成英雄海报与社媒矩阵的视觉叙事，AI 生图 2000+ / 生视频 100+。</p></div></a></div></section><footer class="site-footer dakar-footer"><a href="index.html#case-studies">← 返回项目经历</a><span>© 丁佳伟 2026</span></footer>
+</main>
+<script src="dakar.js?v=20261102-qoder"></script>
+<div class="lightbox-overlay" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+<button class="lightbox-close" id="lightboxClose" aria-label="关闭图片">✕</button>
+<img id="lightboxImg" src="" alt="" />
+<div class="lightbox-hint">点击任意处或按 Esc 关闭</div>
+</div>
+<script>
+(function() {
+  var overlay = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  var closeBtn = document.getElementById('lightboxClose');
+  if (!overlay || !lbImg) return;
+  document.querySelectorAll('figure').forEach(function(fig) {
+    if (fig.querySelector('img')) fig.classList.add('has-zoom');
+  });
+  function openLightbox(src, alt) {
+    lbImg.src = src; lbImg.alt = alt || '';
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function(e) {
+    var img = e.target.closest && e.target.closest('figure img');
+    if (img) {
+      e.preventDefault();
+      var a = img.closest('a');
+      var src = (a && a.getAttribute('href')) || img.currentSrc || img.src;
+      openLightbox(src, img.alt);
+    }
+  });
+  overlay.addEventListener('click', function() { closeLightbox(); });
+  if (closeBtn) closeBtn.addEventListener('click', function(e) { e.stopPropagation(); closeLightbox(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>
